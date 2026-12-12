@@ -1,5 +1,7 @@
 # SSAT second-camera tablet stand
 
+> **Superseded** by the clamp-on arm in [`../tablet-arm`](../tablet-arm). Kept for reference.
+
 Parametric stand for a Galaxy Tab S9 FE / S10 FE in a UAG Metropolis SE case
 (266 x 185 x 18 mm with the case, from the retail listing). Holds the tablet in
 landscape or portrait, tilted back 15°, and leaves the USB-C port, both cameras
