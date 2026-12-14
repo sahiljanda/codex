@@ -4,665 +4,625 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scam Shield</title>
-<meta name="claude:search" content="Scam Shield is a web app that helps teenagers stay safe online and avoid scams. Visitors check suspicious links for red flags, pick sites from a list of trusted official websites, play a Scam or Safe quiz with fake DMs and texts, test passwords, and follow an emergency plan if something goes wrong. It uses a deep navy and sky-blue look with pink danger warnings, like an online safety toolkit or digital citizenship lesson.">
+<meta name="claude:search" content="Scam Shield is a searchable directory of about 3,200 real, checked websites in 16 categories, built to help teenagers avoid scam and lookalike sites. Paste any link to get its red flags, play a Scam or Safe quiz with fake DMs and texts, test a password, and follow step-by-step plans if you get scammed. It looks like a plain black, white and safety-yellow web tool, similar to a safe-browsing start page or link checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--sea:#0a2540;--sea2:#0f3157;--sea3:#16406d;--sky:#8fd3ff;--pink:#ff5c8a;--sun:#ffd166;--white:#fff;--mut:#b7c8dc;--line:rgba(143,211,255,.22)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f1f1f1);--soft:light-dark(#f3f3f0,#1d1d1d);--line:light-dark(#dcdcd6,#333);--mut:light-dark(#5c5c57,#a8a8a2);--y:#ffd400;--red:light-dark(#d4221b,#ff6b5e);--ok:light-dark(#0d6b3c,#5fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--sea);color:var(--white);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
-h1{font-size:clamp(36px,6vw,56px);font-weight:300;letter-spacing:-.02em}
-h1 b{font-weight:800}
-h2{font-size:clamp(30px,4.4vw,46px);font-weight:300;letter-spacing:-.01em}
-h3{font-size:20px}
-p{margin:0 0 1em;max-width:68ch}
-a{color:var(--sky)}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mut);font-size:18px}
-button,input,select{font:inherit;font-size:16px}
-button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:10px 18px;font-weight:600}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.btn{background:var(--sky);color:var(--sea)}
-.btn.ghost{background:transparent;color:var(--sky);box-shadow:inset 0 0 0 2px var(--sky)}
-.btn.pink{background:var(--pink);color:#fff}
-input[type=text],input[type=search],input[type=password]{width:100%;min-height:52px;border-radius:12px;border:2px solid var(--line);background:#061a2f;color:#fff;padding:12px 14px}
-input:focus{border-color:var(--sky);outline:none}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0 0 .35em;line-height:1.1;font-weight:800}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.01em}
+h3{font-size:19px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);padding:8px 16px;font-weight:600}
+button.y{background:var(--y);border-color:var(--y);color:#111}
+button.k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+input[type=text],input[type=search],input[type=password],select{min-height:48px;border-radius:8px;border:2px solid var(--line);background:var(--bg);padding:10px 12px;width:100%}
+input:focus,select:focus{border-color:var(--ink);outline:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
 
-/* top bar */
-nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#fff;text-decoration:none;flex:none}
-.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.scroll a{flex:none;color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;font-weight:600}
-.scroll a:hover{color:#fff;background:var(--sea3)}
-
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero .art{max-width:240px;margin-top:8px}
-.checker{background:var(--sea2);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 30px 60px rgba(0,0,0,.35);border:1px solid var(--line)}
-.checker label{font-weight:600;display:block;margin-bottom:8px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row input{flex:1 1 240px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
-.chips button{min-height:36px;padding:6px 12px;font-size:14px;background:var(--sea3);color:var(--sky);font-weight:400;border-radius:999px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.verdict{margin-top:20px;border-radius:16px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
-.verdict .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--sea)}
-.verdict h3{margin:4px 0 4px}
-.verdict.danger{background:rgba(255,92,138,.14);box-shadow:inset 0 0 0 2px var(--pink)}.verdict.danger .dot{background:var(--pink);color:#fff}
-.verdict.caution{background:rgba(255,209,102,.12);box-shadow:inset 0 0 0 2px var(--sun)}.verdict.caution .dot{background:var(--sun)}
-.verdict.safe{background:rgba(143,211,255,.12);box-shadow:inset 0 0 0 2px var(--sky)}.verdict.safe .dot{background:var(--sky)}
-.verdict.none{background:var(--sea3)}.verdict.none .dot{background:var(--mut)}
-.flags{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.flags li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;font-size:16px}
-.flags li::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--mut)}
-.flags li.d::before{background:var(--pink)}.flags li.c::before{background:var(--sun)}.flags li.s::before{background:var(--sky)}
-.host{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:var(--sky);overflow-wrap:anywhere}
-.note{font-size:14px;color:var(--mut);margin-top:14px}
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;flex:none}
+.logo i{width:32px;height:32px;background:var(--y);border-radius:6px;display:grid;place-items:center}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;align-self:stretch}
+.tabs a{flex:none;display:flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mut);border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--y)}
+.view{display:none;padding:clamp(24px,4vw,44px) 0 60px}
+.view.on{display:block}
 
 /* sites */
-#sites{background:var(--sea2)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
-.tools input{flex:1 1 260px;max-width:420px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{background:transparent;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;min-height:40px;padding:8px 14px;border-radius:999px}
-.tabs button[aria-pressed=true]{background:var(--sky);color:var(--sea);box-shadow:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.site{background:var(--sea);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
-.site header{display:flex;align-items:center;gap:12px}
-.mono{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:var(--sea);flex:none;font-size:18px}
-.site h3{margin:0;font-size:18px}
-.site .cat{font-size:13px;color:var(--mut)}
-.site p{font-size:15px;color:var(--mut);margin:0}
-.fake{font-size:14px;color:#ffc2d3}
-.fake s{font-family:ui-monospace,Menlo,Consolas,monospace;text-decoration-color:var(--pink);overflow-wrap:anywhere}
-.site .go{margin-top:auto;padding-top:6px}
-.site .go button{width:100%}
-.empty{color:var(--mut);padding:20px 0}
+.search{display:flex;gap:8px;margin:14px 0 6px}
+.search input{min-height:58px;font-size:18px;border:3px solid var(--ink);padding-left:16px}
+.hint{font-size:14px;color:var(--mut)}
+.hint button{min-height:0;border:0;padding:2px 4px;font-size:14px;font-weight:600;text-decoration:underline;background:none;color:var(--ink)}
+.dir{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;margin-top:22px}
+.cats{display:flex;flex-direction:column;gap:2px;position:sticky;top:80px;align-self:start}
+.cats button{display:flex;justify-content:space-between;gap:8px;border:0;border-radius:6px;text-align:left;font-weight:600;padding:8px 10px;min-height:40px;background:none}
+.cats button span{color:var(--mut);font-weight:400;font-size:14px}
+.cats button:hover{background:var(--soft)}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cats button[aria-pressed=true] span{color:inherit;opacity:.7}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.bar select{width:auto;min-height:40px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tile{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff}
+.dom{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:600}
+.star{background:var(--y);color:#111;font-size:12px;font-weight:800;padding:1px 7px;border-radius:4px;margin-left:6px;white-space:nowrap}
+.note{font-size:14px;margin-top:3px}
+.fk{font-size:14px;color:var(--red);margin-top:2px}
+.fk s{text-decoration-thickness:2px}
+.list li button{min-height:40px;padding:6px 14px}
+.more{margin:18px 0 0}
+.empty{padding:28px 0;color:var(--mut)}
 
-/* modal */
-dialog{border:0;border-radius:20px;padding:0;max-width:min(520px,92vw);background:var(--white);color:var(--sea)}
-dialog::backdrop{background:rgba(4,15,28,.72)}
-dialog .in{padding:26px}
-dialog h3{font-size:24px}
-dialog ol{padding-left:20px;margin:0 0 18px}
-dialog li{margin-bottom:8px}
-.addr{background:#eef6fd;border-radius:12px;padding:12px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;margin:10px 0 16px;overflow-wrap:anywhere;display:flex;gap:8px;align-items:center}
-.addr .lock{flex:none}
-dialog .row a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;padding:10px 18px;font-weight:600;min-height:44px;background:var(--sea);color:#fff}
-dialog .btn.ghost{color:var(--sea);box-shadow:inset 0 0 0 2px var(--sea)}
+/* verdict */
+.verdict{border:3px solid;border-radius:10px;padding:16px 18px;margin:14px 0 0}
+.verdict.danger{border-color:var(--red)}
+.verdict.caution{border-color:var(--y)}
+.verdict.safe{border-color:var(--ok)}
+.verdict.none{border-color:var(--line)}
+.verdict h3{display:flex;gap:10px;align-items:center;margin:0 0 4px}
+.verdict h3 i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px;flex:none;color:#fff}
+.danger h3 i{background:var(--red)}.caution h3 i{background:var(--y);color:#111}.safe h3 i{background:var(--ok)}.none h3 i{background:var(--mut)}
+.flags{margin:8px 0 0;padding-left:20px}
+.flags li{margin-bottom:4px}
+.flags li.s{list-style:"✓  ";color:var(--ok)}
+.flags li.s span{color:var(--ink)}
+.verdict button{margin-top:8px}
 
-/* game */
-.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:24px}
-.phone{background:#020d1a;border-radius:38px;padding:14px;max-width:400px;width:100%;justify-self:center;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #22476f}
-.screen{background:#f4f7fb;color:#0a2540;border-radius:28px;min-height:420px;display:flex;flex-direction:column;overflow:hidden}
-.appbar{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid #dde6f0;background:#fff}
-.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
-.appbar .who{font-weight:800;font-size:15px;overflow-wrap:anywhere}
-.appbar .via{font-size:13px;color:#5b6f86}
-.msgs{padding:18px 16px;flex:1;display:flex;flex-direction:column;gap:10px}
-.bubble{background:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;box-shadow:0 1px 2px rgba(10,37,64,.12);font-size:16px;max-width:92%;overflow-wrap:anywhere}
-.bubble a{color:#1565c0}
-.bubble.sub{font-weight:800}
-.prog{display:flex;gap:4px;margin-bottom:14px}
-.prog i{flex:1;height:6px;border-radius:3px;background:var(--sea3)}
-.prog i.ok{background:var(--sky)}.prog i.no{background:var(--pink)}.prog i.now{background:#fff}
-.choose{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.choose button{flex:1 1 140px;font-size:18px;min-height:56px}
-.result{border-radius:16px;padding:18px;background:var(--sea2);border:1px solid var(--line)}
-.result.ok{box-shadow:inset 0 0 0 2px var(--sky)}.result.no{box-shadow:inset 0 0 0 2px var(--pink)}
-.score{font-size:clamp(56px,9vw,96px);font-weight:800;line-height:1;color:var(--sky)}
+/* dialog */
+dialog{border:3px solid var(--ink);border-radius:12px;padding:0;max-width:min(480px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .in{padding:22px}
+.addr{border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0 14px;overflow-wrap:anywhere;font-size:16px}
+dialog ul{padding-left:20px;margin:0 0 16px}
+dialog .row a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--y);color:#111;font-weight:600;text-decoration:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
-/* passwords (white band) */
-#passwords{background:var(--white);color:var(--sea)}
-#passwords .lede,#passwords .note{color:#4a5f78}
-#passwords input{background:#f1f6fb;color:var(--sea);border-color:#cfdceb}
-#passwords input:focus{border-color:var(--sea)}
-.pw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:24px}
-.meter{height:16px;border-radius:8px;background:#e3ebf4;overflow:hidden;margin:16px 0 8px}
-.meter i{display:block;height:100%;width:0;border-radius:8px;transition:width .3s}
-.big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
-.pwflags{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
-.pwflags li{padding-left:22px;position:relative;font-size:16px}
-.pwflags li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:#c2cfdd}
-.pwflags li.bad::before{background:var(--pink)}.pwflags li.good::before{background:#2b8ad1}
-.tfa{display:grid;gap:10px;margin-top:10px}
-.tfa div{background:#f1f6fb;border-radius:12px;padding:12px 14px;font-size:15px}
-.tfa b{display:block;font-size:16px}
-#passwords .btn{background:var(--sea);color:#fff}
-#passwords .btn.ghost{background:transparent;color:var(--sea);box-shadow:inset 0 0 0 2px var(--sea)}
-.show{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:10px;min-height:44px}
-.show input{width:22px;height:22px}
+/* quiz */
+.quiz{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:20px}
+.phone{border:3px solid var(--ink);border-radius:34px;padding:10px;background:#111}
+.screen{background:#f2f4f7;color:#111;border-radius:25px;min-height:430px;display:flex;flex-direction:column;overflow:hidden}
+.appbar{display:flex;align-items:center;gap:10px;padding:14px;background:#fff;border-bottom:1px solid #dde1e6}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none}
+.who{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.via{font-size:13px;color:#5f6670}
+.msgs{padding:16px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 13px;max-width:92%;overflow-wrap:anywhere;font-size:15px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub u{color:#1558d6}
+.dots{display:flex;gap:4px;margin-bottom:16px}
+.dots i{flex:1;height:8px;border-radius:2px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--red)}.dots i.now{background:var(--ink)}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pick button{flex:1 1 150px;min-height:54px;font-size:17px}
+.res{border-left:5px solid;padding:4px 0 4px 16px;margin-bottom:10px}
+.res.ok{border-color:var(--ok)}.res.no{border-color:var(--red)}
+.score{font-size:clamp(64px,10vw,104px);font-weight:800;line-height:1}
+
+/* passwords */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:20px}
+.meter{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:14px 0 10px;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;transition:width .25s}
+.big{font-size:clamp(26px,3.6vw,36px);font-weight:800;line-height:1.1}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--ink)}
+.plist{padding-left:20px}
+.plist li{margin-bottom:4px}
+.plist li.bad{color:var(--red)}.plist li.good{color:var(--ok)}
+.tfa{border-top:1px solid var(--line)}
+.tfa div{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}
+.tfa b{display:block}
 
 /* help */
-.sit{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-.sit button{background:var(--sea2);color:#fff;box-shadow:inset 0 0 0 1px var(--line);text-align:left}
-.sit button[aria-pressed=true]{background:var(--pink);box-shadow:none}
-.help{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
-.steps li{background:var(--sea2);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;counter-increment:s}
-.steps input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--sky)}
+.sits{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.sits button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:n}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink)}
 .steps label{cursor:pointer}
 .steps b{display:block}
-.steps span{color:var(--mut);font-size:15px}
-.steps li.done{opacity:.6}
-.who2{background:var(--pink);color:#fff;border-radius:18px;padding:22px}
-.who2 h3{font-size:22px}
-.contact{border-top:1px solid rgba(255,255,255,.35);padding:12px 0}
-.contact:first-of-type{border-top:0}
-.contact b{display:block;font-size:17px}
-.contact span{font-size:15px}
-.contact a{color:#fff}
-.n{font-size:20px;font-weight:800;display:block}
+.steps .mut{font-size:15px}
+.steps li.done label{text-decoration:line-through;opacity:.55}
+.callout{background:var(--y);color:#111;border-radius:12px;padding:20px}
+.callout h3{margin-bottom:10px}
+.callout div{border-top:1px solid rgba(0,0,0,.2);padding:10px 0}
+.callout div:first-of-type{border:0;padding-top:0}
+.callout b{display:block}
+.num{font-size:20px;font-weight:800;display:block}
 
-/* consequences (sky band) */
-#consequences{background:var(--sky);color:var(--sea)}
-#consequences .lede{color:#21446b}
-.chain{background:#fff;border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:20px}
-.chain header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
-.tag{background:var(--sea);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
-.chain .choice{color:#4a5f78;margin-bottom:16px}
-.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.links li{background:#eef6fd;border-radius:14px;padding:14px;position:relative;font-size:15px}
-.links li b{display:block;font-size:16px;margin-bottom:4px}
-.links li:nth-child(1){background:#e3f3ff}.links li:nth-child(2){background:#ffe6ee}.links li:nth-child(3){background:#ffd3e0}.links li:nth-child(4){background:#ffbfd1}
-.links .k{font-size:13px;font-weight:800;color:#b3134a;display:block;margin-bottom:6px}
-.fix{margin-top:14px;border-left:4px solid var(--sea);padding:4px 0 4px 14px;font-size:16px}
-.stat{font-size:14px;color:#4a5f78;margin-top:10px}
+/* impact */
+.chain{border-top:3px solid var(--ink);padding:22px 0 28px}
+.chain header{all:unset;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:14px 0}
+.flow li{padding:14px 18px 14px 14px;background:var(--soft);position:relative;font-size:15px;margin-right:14px}
+.flow li:last-child{margin-right:0;background:var(--y);color:#111}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:0;bottom:0;width:14px;background:var(--soft);clip-path:polygon(0 0,100% 50%,0 100%)}
+.flow b{display:block;font-size:14px;margin-bottom:4px}
+.fix{font-size:16px}
+.fix b{background:var(--y);color:#111;padding:0 4px}
 
 /* about */
-.rub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
-.rub div{background:var(--sea2);border-radius:18px;padding:22px;border:1px solid var(--line)}
-.rub ol{padding-left:20px;margin:0}
-.rub li{margin-bottom:10px}
-.rub li a{font-weight:600}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:22px max(5vw,16px);text-align:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-radius:10px;margin:20px 0 28px}
+.facts div{padding:16px 18px;border-right:2px solid var(--ink)}
+.facts div:last-child{border:0}
+.facts b{display:block;font-size:clamp(30px,4vw,42px);line-height:1}
+.facts span{font-size:14px;color:var(--mut)}
+.method li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin:10px 0 24px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+footer{border-top:2px solid var(--ink);padding:18px 0;font-size:14px;color:var(--mut)}
 
-@media (max-width:860px){
- .hero,.game,.pw,.help,.rub{grid-template-columns:minmax(0,1fr)}
- .hero .art{display:none}
- .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){
+ .dir,.quiz,.two{grid-template-columns:minmax(0,1fr)}
+ .cats{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none}
+ .cats button{flex:none;border:1px solid var(--line)}
+ .flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:10px}
+ .flow li:nth-child(2){margin-right:0}.flow li:nth-child(2)::after{display:none}
+ .facts{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:2px solid var(--ink)}
  .logo span{display:none}
+ .phone{max-width:380px}
 }
-@media (max-width:480px){.links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+ .flow{grid-template-columns:minmax(0,1fr)}.flow li{margin-right:0}.flow li::after{display:none}
+ .list li{grid-template-columns:36px minmax(0,1fr)}.list li button{grid-column:2;justify-self:start}
+ .tile{width:36px;height:36px}
+ td:first-child{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav>
+<header>
  <div class="wrap">
-  <a class="logo" href="#check" aria-label="Scam Shield home">
-   <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28 6v10c0 8-5.6 14-13 17C7.6 30 2 24 2 16V6z" fill="#8fd3ff"/><path d="M15 1v32C7.6 30 2 24 2 16V6z" fill="#5fb4ea"/><path d="m9 17 4 4 8-9" stroke="#0a2540" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <span>Scam Shield</span>
-  </a>
-  <div class="scroll" role="navigation" aria-label="Sections">
-   <a href="#check">Link checker</a>
-   <a href="#sites">Trusted sites</a>
-   <a href="#game">Scam or safe?</a>
-   <a href="#passwords">Password lab</a>
-   <a href="#help">Uh-oh plan</a>
-   <a href="#consequences">What happens next</a>
+  <a class="logo" href="#sites"><i><svg width="18" height="20" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28 6v10c0 8-5.6 14-13 17C7.6 30 2 24 2 16V6z" fill="#111"/><path d="m9 17 4 4 8-9" stroke="#ffd400" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Scam Shield</span></a>
+  <nav class="tabs" aria-label="Sections">
+   <a href="#sites">Sites</a>
+   <a href="#quiz">Scam or safe?</a>
+   <a href="#passwords">Passwords</a>
+   <a href="#help">Got scammed?</a>
+   <a href="#impact">Why it matters</a>
    <a href="#about">About</a>
-  </div>
+  </nav>
  </div>
-</nav>
+</header>
 
-<!-- HERO: link checker -->
-<section class="band" id="check">
- <div class="wrap hero">
+<main class="wrap">
+
+<!-- SITES -->
+<section class="view" id="v-sites">
+ <h1>Find the real site.</h1>
+ <p class="mut" id="count">Search our list of checked websites, or paste a link to see if it's a fake.</p>
+ <form class="search" id="sform" role="search">
+  <input type="search" id="q" placeholder="Search a site or paste a link" autocomplete="off" spellcheck="false" aria-label="Search sites or paste a link">
+ </form>
+ <div class="hint" id="tries">Try: <button type="button">roblox</button> <button type="button">steamcommunlty.com/gift</button> <button type="button">free-robux-roblox.click</button> <button type="button">bit.ly/3xSkins</button> <button type="button">homework</button></div>
+ <div id="verdict" aria-live="polite"></div>
+ <div class="dir">
+  <div class="cats" id="cats"></div>
   <div>
-   <h1>Check it <b>before</b> you click it.</h1>
-   <p class="lede">Scammers make links that look almost real: one letter swapped, a brand name stuck on a fake site, a "free Robux" offer that steals your account. Paste any link and Scam Shield points out the red flags, then sends you to the real site from our trusted list.</p>
-   <svg class="art" viewBox="0 0 240 200" aria-hidden="true">
-    <ellipse cx="120" cy="188" rx="90" ry="9" fill="#061a2f"/>
-    <rect x="62" y="20" width="96" height="162" rx="18" fill="#16406d"/>
-    <rect x="70" y="34" width="80" height="134" rx="8" fill="#f4f7fb"/>
-    <rect x="78" y="46" width="58" height="16" rx="8" fill="#ffffff" stroke="#dde6f0"/>
-    <rect x="78" y="70" width="64" height="26" rx="9" fill="#ffffff" stroke="#ff5c8a" stroke-width="2"/>
-    <rect x="84" y="78" width="40" height="4" rx="2" fill="#ff5c8a"/><rect x="84" y="86" width="28" height="4" rx="2" fill="#ffb3c8"/>
-    <rect x="78" y="104" width="50" height="16" rx="8" fill="#ffffff" stroke="#dde6f0"/>
-    <path d="M168 66 206 80v32c0 26-17 44-38 52-21-8-38-26-38-52V80z" fill="#8fd3ff"/>
-    <path d="M168 66v98c-21-8-38-26-38-52V80z" fill="#5fb4ea"/>
-    <path d="m151 113 12 12 22-26" stroke="#0a2540" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="44" cy="58" r="18" fill="#ff5c8a"/><path d="M44 48v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="67" r="3" fill="#fff"/>
-   </svg>
+   <div class="bar"><span id="shown" class="small mut">Loading sites…</span>
+    <label class="small">Sort <select id="sort"><option value="pop">Most visited</option><option value="az">A to Z</option></select></label></div>
+   <ul class="list" id="list"></ul>
+   <div class="more" id="more"></div>
   </div>
-  <div class="checker">
-   <form id="cform">
-    <label for="url">Paste a link you got in a DM, text, email or game chat</label>
-    <div class="row">
-     <input type="text" id="url" autocomplete="off" spellcheck="false" inputmode="url" value="http://free-robux-roblox.click/login">
-     <button class="btn" type="submit">Check link</button>
-    </div>
-   </form>
-   <div class="chips" id="chips" aria-label="Try an example"></div>
-   <div id="verdict" aria-live="polite"></div>
-   <p class="note">Scam Shield looks for warning signs. It can't promise a link is safe, and nothing you paste leaves this page. If you're unsure, don't click: open the app yourself or use the <a href="#sites">trusted sites list</a>.</p>
-  </div>
- </div>
-</section>
-
-<!-- TRUSTED SITES -->
-<section class="band" id="sites">
- <div class="wrap">
-  <h2>Go to the real site, every time.</h2>
-  <p class="lede">These are the official addresses for sites teens use most. Choose one and Scam Shield shows you exactly what the address bar should say before you leave, plus the fake versions scammers use.</p>
-  <div class="tools">
-   <input type="search" id="q" placeholder="Search sites, e.g. Steam, homework, report" aria-label="Search trusted sites">
-   <div class="tabs" id="tabs"></div>
-  </div>
-  <div class="grid" id="grid"></div>
  </div>
 </section>
 
 <dialog id="dlg">
  <div class="in">
-  <h3 id="dtitle">Before you go</h3>
-  <p id="dwhat"></p>
-  <div>Check the address bar says:</div>
-  <div class="addr"><svg class="lock" width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="10" rx="2" fill="#0a2540"/><path d="M4 8V5a4 4 0 0 1 8 0v3" stroke="#0a2540" stroke-width="2.2" fill="none"/></svg><span id="daddr"></span></div>
-  <ol>
-   <li>The name right before <b>.com</b>, <b>.ca</b> or <b>.org</b> must match exactly. <span id="dfake"></span></li>
-   <li>Never type your password on a page you reached from a DM or "free" offer.</li>
-   <li>Bookmark it, so next time you skip links completely.</li>
-  </ol>
-  <div class="row">
-   <a class="btn" id="dgo" href="#" target="_blank" rel="noopener noreferrer">Open the real site</a>
-   <button class="btn ghost" type="button" id="dclose">Cancel</button>
-  </div>
+  <h3 id="dt"></h3>
+  <div class="small mut">The address bar should say:</div>
+  <div class="addr mono" id="da"></div>
+  <ul>
+   <li>Read the part right before <b>.com</b>, <b>.ca</b> or <b>.org</b>. That's who owns the page. It has to match exactly.</li>
+   <li>Bookmark it so you never need a link for it again.</li>
+  </ul>
+  <div class="row"><a id="dg" href="#" target="_blank" rel="noopener noreferrer">Open site</a><button type="button" id="dc">Cancel</button></div>
  </div>
 </dialog>
 
-<!-- GAME -->
-<section class="band" id="game">
- <div class="wrap">
-  <h2>Scam or safe?</h2>
-  <p class="lede">Ten messages, the kind that really land in teens' DMs. Decide fast, then see the red flags you should have caught.</p>
-  <div class="game">
-   <div class="phone"><div class="screen" id="screen"></div></div>
-   <div id="gside"></div>
-  </div>
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+ <h2>Scam or safe?</h2>
+ <p class="mut">10 messages like the ones that actually show up in DMs and texts. Pick one, then see what gave it away.</p>
+ <div class="quiz">
+  <div class="phone"><div class="screen" id="screen"></div></div>
+  <div id="qside"></div>
  </div>
 </section>
 
 <!-- PASSWORDS -->
-<section class="band" id="passwords">
- <div class="wrap">
-  <h2>Lock your accounts down.</h2>
-  <p class="lede">Most "hacked" accounts weren't hacked with genius code. Someone reused a password, a site leaked it, and a bot tried it everywhere. A long, unique passphrase plus two-factor authentication (2FA) stops almost all of that.</p>
-  <div class="pw">
-   <div>
-    <label for="pwin"><b>Test a password</b> (try a fake one like yours, not your real one)</label>
-    <input type="password" id="pwin" autocomplete="off" value="roblox2012" style="margin-top:8px">
-    <label class="show"><input type="checkbox" id="pwshow"> Show password</label>
-    <div class="meter"><i id="pwbar"></i></div>
-    <div class="big" id="pwtime"></div>
-    <div id="pwsub" class="note"></div>
-    <ul class="pwflags" id="pwflags"></ul>
-    <div class="row" style="margin-top:18px">
-     <button class="btn" type="button" id="gen">Make me a passphrase</button>
-    </div>
-    <p class="note">Crack times are rough estimates for a fast offline attack. Nothing you type here is saved or sent anywhere.</p>
-   </div>
-   <div>
-    <h3>Turn on 2FA, it takes two minutes</h3>
-    <p>With 2FA, a stolen password isn't enough: the hacker also needs a code from your phone. <b>Never share that code with anyone</b>, not even "support" or a friend. Real companies will never ask for it.</p>
-    <div class="tfa" id="tfa"></div>
-   </div>
+<section class="view" id="v-passwords">
+ <h2>Passwords and 2FA</h2>
+ <p class="mut">Most accounts get "hacked" because the same password was used somewhere that leaked. A long passphrase you only use once, plus 2FA, stops almost all of it.</p>
+ <div class="two">
+  <div>
+   <label for="pw"><b>Test a password.</b> <span class="mut">Use one like yours, not your real one.</span></label>
+   <input type="password" id="pw" value="roblox2012" autocomplete="off" style="margin-top:8px">
+   <label class="chk"><input type="checkbox" id="pwshow"> Show it</label>
+   <div class="meter"><i id="pwbar"></i></div>
+   <div class="big" id="pwtime"></div>
+   <ul class="plist" id="pwlist"></ul>
+   <div class="row"><button type="button" class="k" id="gen">Make a passphrase</button></div>
+   <p class="small mut" style="margin-top:12px">Times are rough guesses for a fast computer trying billions of guesses a second. Nothing you type is saved or sent.</p>
+  </div>
+  <div>
+   <h3>Turn on 2FA</h3>
+   <p>With 2FA, someone with your password still needs a code from your phone. Never give that code to anyone. Real support staff will never ask for it.</p>
+   <div class="tfa" id="tfa"></div>
   </div>
  </div>
 </section>
 
 <!-- HELP -->
-<section class="band" id="help">
- <div class="wrap">
-  <h2>Uh-oh. Something went wrong.</h2>
-  <p class="lede">Clicked it? Sent money? Getting threatened? It happens to smart people, and scammers count on you panicking or hiding it. Pick what happened and work through the steps.</p>
-  <div class="sit" id="sit"></div>
-  <div class="help">
-   <ol class="steps" id="steps"></ol>
-   <aside class="who2">
-    <h3>Who can help</h3>
-    <div class="contact"><b>In danger right now?</b><span class="n">Call 911</span></div>
-    <div class="contact"><b>A trusted adult</b><span>Parent, teacher, school counsellor, coach. Telling someone is a safety step, not getting in trouble.</span></div>
-    <div class="contact"><b>Kids Help Phone, 24/7</b><span class="n">1-800-668-6868</span><span>or text CONNECT to 686868 · <a href="https://kidshelpphone.ca">kidshelpphone.ca</a></span></div>
-    <div class="contact"><b>Canadian Anti-Fraud Centre</b><span class="n">1-888-495-8501</span><span>Report scams · <a href="https://antifraudcentre-centrecanadianantifraude.ca">antifraudcentre-centrecanadianantifraude.ca</a></span></div>
-    <div class="contact"><b>Cybertip.ca and NeedHelpNow.ca</b><span>For threats, sextortion or images shared without consent · <a href="https://cybertip.ca">cybertip.ca</a> · <a href="https://needhelpnow.ca">needhelpnow.ca</a></span></div>
-   </aside>
-  </div>
+<section class="view" id="v-help">
+ <h2>Got scammed? Do this.</h2>
+ <p class="mut">It happens to smart people. Scammers count on you panicking or keeping it secret. Pick what happened.</p>
+ <div class="sits" id="sits"></div>
+ <div class="two">
+  <ol class="steps" id="steps"></ol>
+  <aside class="callout">
+   <h3>Who to contact</h3>
+   <div><b>In danger right now</b><span class="num">911</span></div>
+   <div><b>A trusted adult</b>Parent, teacher, school counsellor. Telling someone is part of fixing it, not getting in trouble.</div>
+   <div><b>Kids Help Phone (24/7, free)</b><span class="num">1-800-668-6868</span>or text CONNECT to 686868</div>
+   <div><b>Canadian Anti-Fraud Centre</b><span class="num">1-888-495-8501</span>antifraudcentre-centrecanadianantifraude.ca</div>
+   <div><b>Cybertip.ca / NeedHelpNow.ca</b>Threats, sextortion, or pictures shared without your OK.</div>
+  </aside>
  </div>
 </section>
 
-<!-- CONSEQUENCES -->
-<section class="band" id="consequences">
- <div class="wrap">
-  <h2>One small choice, a whole chain of problems.</h2>
-  <p class="lede">Nobody plans to get scammed or to hurt anyone. These are unintended negative consequences: everyday tech choices that seem harmless, and what can happen next to you, your friends and the planet.</p>
-  <div id="chains"></div>
- </div>
+<!-- IMPACT -->
+<section class="view" id="v-impact">
+ <h2>Why it matters</h2>
+ <p class="mut">These are unintended consequences: small choices that seem fine at the time, and what they can lead to for you, your friends and the environment.</p>
+ <div id="chains"></div>
 </section>
 
 <!-- ABOUT -->
-<section class="band" id="about">
- <div class="wrap">
-  <h2>About this project</h2>
-  <p class="lede">Scam Shield is a Robo 8 final project on digital safety and citizenship, made for teenagers. Here is where it covers each goal.</p>
-  <div class="rub">
-   <div>
-    <h3>Safety procedures in digital environments</h3>
-    <ol>
-     <li><b>Spot scams before you click.</b> Check the real domain, watch for urgency, free stuff and lookalike names. Examples: the <a href="#check">link checker</a>, the <a href="#sites">trusted sites list</a> and ten messages in <a href="#game">Scam or safe?</a></li>
-     <li><b>Lock down your accounts.</b> Long unique passphrases, 2FA, and never sharing login codes. Examples: the <a href="#passwords">password lab</a> and the 2FA guide for Instagram, Discord, Roblox, Steam and Google.</li>
-     <li><b>Emergency steps when it goes wrong.</b> Stop, don't pay, save evidence, secure accounts, report and tell a trusted adult. Examples: four step-by-step plans in the <a href="#help">uh-oh plan</a>.</li>
-    </ol>
-   </div>
-   <div>
-    <h3>Unintended negative consequences</h3>
-    <ol>
-     <li><b>Social:</b> one reused password turns your hacked account into a weapon against your friends. <a href="#consequences">See the chain</a>.</li>
-     <li><b>Personal:</b> oversharing builds a digital footprint that scammers use to trick you and that follows you later. <a href="#consequences">See the chain</a>.</li>
-     <li><b>Environmental:</b> chasing "free upgrade" deals and throwing out old phones creates e-waste and leaks your data. <a href="#consequences">See the chain</a>.</li>
-    </ol>
-   </div>
-  </div>
- </div>
+<section class="view" id="v-about">
+ <h2>About Scam Shield</h2>
+ <p>Scam Shield is our Robo 8 final project for Block E. It's a web app that helps teenagers stay away from scams by going straight to real websites and learning to spot fake ones.</p>
+ <div class="facts" id="facts"></div>
+ <h3>How we built the site list</h3>
+ <ol class="method">
+  <li><b>Popular sites.</b> We started with the Cisco Umbrella Top 1 Million, a public ranking of the most-visited domains in the world.</li>
+  <li><b>Sorted by topic.</b> We matched them with the UT1 web categories list from the Université Toulouse Capitole, which sorts websites by topic and is used by school and library filters.</li>
+  <li><b>Removed the bad ones.</b> We took out every site on public blocklists for adult content, gambling, scams, fraud, phishing, malware, piracy and drugs (StevenBlack hosts, The Block List Project and UT1), plus links that only exist to track you or serve ads.</li>
+  <li><b>Hand-checked the important ones.</b> We checked the sites teens use most ourselves, added Canadian banks, schools, news and help lines, and wrote down the fake versions scammers use. These are marked "Checked".</li>
+ </ol>
+ <p class="mut">Being on this list means a site is real, popular and not on any blocklist. It doesn't mean everything on the site is safe. Scammers still post on real sites, so you still have to think.</p>
+ <h3>Project criteria</h3>
+ <div style="overflow-x:auto"><table>
+  <thead><tr><th>Goal</th><th>Where it is in the app</th></tr></thead>
+  <tbody>
+   <tr><td>Safety procedure 1</td><td><b>Check before you click.</b> Search for the real site or paste a link and see its red flags (Sites). Practise on 10 real-style messages (Scam or safe?).</td></tr>
+   <tr><td>Safety procedure 2</td><td><b>Lock down your accounts.</b> Passphrases, one password per account, and 2FA steps for Instagram, Discord, Roblox, Steam and Google (Passwords).</td></tr>
+   <tr><td>Safety procedure 3</td><td><b>Emergency steps.</b> Step-by-step plans for clicking a bad link, sending money, getting hacked and being blackmailed, plus who to call (Got scammed?).</td></tr>
+   <tr><td>Consequence 1 (social)</td><td>A reused password gets your account hacked and used to scam your friends (Why it matters).</td></tr>
+   <tr><td>Consequence 2 (personal)</td><td>Oversharing gives scammers what they need and builds a digital footprint that sticks around (Why it matters).</td></tr>
+   <tr><td>Consequence 3 (environmental)</td><td>"Free phone" deals and throwing out old devices cause data leaks and e-waste (Why it matters).</td></tr>
+  </tbody>
+ </table></div>
 </section>
 
-<footer>Scam Shield · Block E Robo 8 final project · Sites listed are real official addresses. Messages in the game are made-up examples.</footer>
+</main>
+
+<footer><div class="wrap">Scam Shield · Block E Robo 8 · Quiz messages are made up for practice. Site data sources are listed on the About page.</div></footer>
 
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN = n => n.toLocaleString('en-CA');
 
-/* ---------- trusted sites data ---------- */
-const SITES = [
- {n:'Roblox',d:'roblox.com',c:'Gaming',col:'#e2231a',w:'Play and buy Robux only here or in the official app.',f:'roblox.com.free-robux.co, rob1ox.com'},
- {n:'Steam',d:'store.steampowered.com',c:'Gaming',col:'#66c0f4',w:'Valve\'s game store. Its community site is steamcommunity.com.',f:'steamcommunlty.com, steam-gift.ru'},
- {n:'Epic Games / Fortnite',d:'epicgames.com',c:'Gaming',col:'#ffffff',w:'Fortnite, V-Bucks and the Epic store. No real site gives free V-Bucks.',f:'free-vbucks.gg, epicgames-rewards.com'},
- {n:'Minecraft',d:'minecraft.net',c:'Gaming',col:'#7cbd56',w:'Official Minecraft downloads and accounts.',f:'minecraft-free.download'},
- {n:'Nintendo',d:'nintendo.com',c:'Gaming',col:'#e60012',w:'eShop, accounts and support.',f:'nintendo-giftcode.com'},
- {n:'PlayStation',d:'playstation.com',c:'Gaming',col:'#2e6cd1',w:'PSN accounts and the PlayStation Store.',f:'psn-codes-free.net'},
- {n:'Xbox',d:'xbox.com',c:'Gaming',col:'#5dc21e',w:'Game Pass, accounts and the Xbox store.',f:'xbox-gamepass-free.com'},
- {n:'Discord',d:'discord.com',c:'Social',col:'#5865f2',w:'Real Nitro gifts open inside the Discord app.',f:'dlscord-gift.com, discord-nitro.gift'},
- {n:'Instagram',d:'instagram.com',c:'Social',col:'#e1306c',w:'Instagram never DMs you about copyright or blue badges.',f:'insta-verify-help.com, instagram-support.co'},
- {n:'TikTok',d:'tiktok.com',c:'Social',col:'#ff0050',w:'Watch, post and manage your account.',f:'tiktok-coins-free.com'},
- {n:'Snapchat',d:'snapchat.com',c:'Social',col:'#fffc00',w:'Account help and safety settings.',f:'snapchat-login-verify.com'},
- {n:'YouTube',d:'youtube.com',c:'Social',col:'#ff0000',w:'Videos and YouTube Studio.',f:'youtube-copyright-strike.com'},
- {n:'Google Classroom',d:'classroom.google.com',c:'School',col:'#1e8e3e',w:'Assignments from your teachers.',f:'classroom-google.co'},
- {n:'Khan Academy',d:'khanacademy.org',c:'School',col:'#14bf96',w:'Free lessons and practice in every subject.',f:''},
- {n:'Desmos',d:'desmos.com',c:'School',col:'#2f72dc',w:'Graphing calculator and math activities.',f:''},
- {n:'Wikipedia',d:'wikipedia.org',c:'School',col:'#dddddd',w:'Free encyclopedia. Always check the sources it cites.',f:''},
- {n:'Duolingo',d:'duolingo.com',c:'School',col:'#58cc02',w:'Language practice.',f:''},
- {n:'Amazon Canada',d:'amazon.ca',c:'Shopping',col:'#ff9900',w:'Order only through the site or app, never through a text link.',f:'amazon-refund-center.com'},
- {n:'Best Buy Canada',d:'bestbuy.ca',c:'Shopping',col:'#ffe000',w:'Electronics. Their real trade-in program lives here too.',f:'bestbuy-free-iphone.com'},
- {n:'Apple',d:'apple.com',c:'Shopping',col:'#cfd6de',w:'Apple ID, iCloud and the Apple Store.',f:'apple-id-locked.support'},
- {n:'Canada Post',d:'canadapost-postescanada.ca',c:'Shopping',col:'#da291c',w:'Real package tracking. They don\'t text you to pay redelivery fees.',f:'canadapost-redeliver.info'},
- {n:'Have I Been Pwned',d:'haveibeenpwned.com',c:'Safety',col:'#2a6379',w:'Check if your email was in a data leak.',f:''},
- {n:'Get Cyber Safe',d:'getcybersafe.gc.ca',c:'Safety',col:'#af3c43',w:'Government of Canada guides to staying safe online.',f:''},
- {n:'Canadian Anti-Fraud Centre',d:'antifraudcentre-centrecanadianantifraude.ca',c:'Safety',col:'#af3c43',w:'Report scams and fraud in Canada.',f:''},
- {n:'Cybertip.ca',d:'cybertip.ca',c:'Safety',col:'#00a3e0',w:'Report sextortion and online exploitation of youth.',f:''},
- {n:'NeedHelpNow',d:'needhelpnow.ca',c:'Safety',col:'#f26b3a',w:'Help getting sexual images of you taken down.',f:''},
- {n:'Kids Help Phone',d:'kidshelpphone.ca',c:'Safety',col:'#00b2a9',w:'Free 24/7 support by phone, text or chat.',f:''},
- {n:'VirusTotal',d:'virustotal.com',c:'Safety',col:'#3a66ff',w:'Scan a link or file with dozens of antivirus engines.',f:''}
-];
-const CATS = ['All','Gaming','Social','School','Shopping','Safety'];
-let cat = 'All';
-
-const lum = h => { const n=parseInt(h.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000; };
-function renderSites(){
- const q = $('#q').value.trim().toLowerCase();
- const list = SITES.filter(s => (cat==='All'||s.c===cat) && (!q || (s.n+' '+s.d+' '+s.c+' '+s.w).toLowerCase().includes(q)));
- $('#tabs').innerHTML = CATS.map(c => `<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('#grid').innerHTML = list.length ? list.map(s => `
-  <article class="site">
-   <header><div class="mono" style="background:${s.col};color:${lum(s.col)>150?'#0a2540':'#fff'}">${esc(s.n[0])}</div>
-   <div><h3>${esc(s.n)}</h3><div class="cat">${s.c} · official site</div></div></header>
-   <div class="host">${esc(s.d)}</div>
-   <p>${esc(s.w)}</p>
-   ${s.f?`<div class="fake">Fakes look like: <s>${esc(s.f)}</s></div>`:''}
-   <div class="go"><button class="btn" type="button" data-go="${esc(s.d)}">Visit safely</button></div>
-  </article>`).join('') : `<p class="empty">No trusted site matches that. Try a different word, or check the link above.</p>`;
+/* ---------- routing ---------- */
+const VIEWS = ['sites','quiz','passwords','help','impact','about'];
+function route(){
+ const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'sites';
+ for(const x of VIEWS) $('#v-'+x).classList.toggle('on', x===v);
+ document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href')==='#'+v ? 'page' : 'false'));
+ window.scrollTo(0,0);
 }
-$('#tabs').addEventListener('click', e => { const b=e.target.closest('button'); if(b){cat=b.dataset.c;renderSites();} });
-$('#q').addEventListener('input', renderSites);
+addEventListener('hashchange', route);
+
+/* ---------- site data ---------- */
+let CATS = [], SITES = [], DOMS = new Set(), BRANDS = [];
+const COLORS = ['#d4221b','#2f6bff','#0d6b3c','#8a3ffc','#c75b00','#007d79','#b5179e','#3d3d3d'];
+const tileColor = d => { let h=0; for(const c of d) h=(h*31+c.charCodeAt(0))|0; return COLORS[Math.abs(h)%COLORS.length]; };
+let cat = -1, shown = 50;
+
+function load(){
+ fetch('sites.json').then(r => { if(!r.ok) throw 0; return r.json(); }).then(d => {
+  CATS = d.cats;
+  SITES = d.sites.map(s => ({d:s[0],c:s[1],r:s[2],n:s[3]||'',note:s[4]||'',fake:s[5]||'',star:!!s[6]}));
+  SITES.forEach(s => DOMS.add(s.d));
+  // brand names for lookalike checks: popular or hand-checked sites with a distinctive name
+  const top = SITES.filter(s => s.star || (s.r && s.r < 6000)).map(s => ({b:s.d.split('.')[0].replace(/-/g,''), d:s.d})).filter(x => x.b.length>=4);
+  const seen = new Set(); BRANDS = top.filter(x => !seen.has(x.b) && seen.add(x.b));
+  $('#count').textContent = `${fmtN(SITES.length)} real websites in ${CATS.length} categories, checked against scam, phishing and malware blocklists. Search one, or paste a link to see if it's a fake.`;
+  drawCats(); drawList(); facts();
+  if($('#q').value) onSearch();
+ }).catch(() => { $('#shown').textContent = 'Couldn\'t load the site list. Refresh the page to try again.'; });
+}
+
+function drawCats(){
+ const counts = CATS.map((_,i) => SITES.filter(s => s.c===i).length);
+ const order = CATS.map((c,i)=>i).sort((a,b) => counts[b]-counts[a]);
+ $('#cats').innerHTML = `<button type="button" data-c="-1" aria-pressed="${cat===-1}">All sites <span>${fmtN(SITES.length)}</span></button>` +
+  order.map(i => `<button type="button" data-c="${i}" aria-pressed="${cat===i}">${esc(CATS[i][1])} <span>${fmtN(counts[i])}</span></button>`).join('');
+}
+$('#cats').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; cat=+b.dataset.c; shown=50; drawCats(); drawList(); });
+
+function matches(){
+ const q = $('#q').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[/?#]/)[0];
+ let L = SITES.filter(s => cat===-1 || s.c===cat);
+ if(q){
+  const catHit = CATS.findIndex(c => c[1].toLowerCase().includes(q) || c[0]===q);
+  L = L.filter(s => s.d.includes(q) || s.n.toLowerCase().includes(q) || s.c===catHit || (q.length>3 && /homework|study|learn/.test(q) && s.c===CATS.findIndex(c=>c[0]==='school')));
+  L.sort((a,b) => (b.d.startsWith(q)||b.n.toLowerCase().startsWith(q)) - (a.d.startsWith(q)||a.n.toLowerCase().startsWith(q)));
+ }
+ if($('#sort').value==='az') L = [...L].sort((a,b) => a.d.localeCompare(b.d));
+ return L;
+}
+function drawList(){
+ const L = matches();
+ const page = L.slice(0, shown);
+ $('#shown').textContent = L.length ? `Showing ${fmtN(page.length)} of ${fmtN(L.length)}${cat>-1?' in '+CATS[cat][1]:''}` : '';
+ $('#list').innerHTML = page.length ? page.map(s => `<li>
+  <div class="tile" style="background:${tileColor(s.d)}" aria-hidden="true">${esc((s.n||s.d)[0].toUpperCase())}</div>
+  <div><div><span class="dom mono">${esc(s.d)}</span>${s.star?'<span class="star">Checked</span>':''}</div>
+   <div class="meta">${s.n?`<b>${esc(s.n)}</b> · `:''}${esc(CATS[s.c][1])}${s.r?` · #${fmtN(s.r)} most visited`:''}</div>
+   ${s.note?`<div class="note">${esc(s.note)}</div>`:''}
+   ${s.fake?`<div class="fk">Fakes: <s class="mono">${esc(s.fake)}</s></div>`:''}</div>
+  <button type="button" data-go="${esc(s.d)}">Open</button></li>`).join('')
+  : `<li class="empty" style="display:block">No site on our list matches "${esc($('#q').value)}". If it's a link, check the result above.</li>`;
+ $('#more').innerHTML = L.length > shown ? `<button type="button" id="moreb">Show ${fmtN(Math.min(50, L.length-shown))} more</button>` : '';
+}
+$('#more').addEventListener('click', e => { if(e.target.id==='moreb'){ shown+=50; drawList(); } });
+$('#sort').addEventListener('change', () => { shown=50; drawList(); });
 
 const dlg = $('#dlg');
-$('#grid').addEventListener('click', e => {
+const closeD = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
+$('#list').addEventListener('click', e => {
  const b = e.target.closest('[data-go]'); if(!b) return;
  const s = SITES.find(x => x.d===b.dataset.go);
- $('#dtitle').textContent = 'Going to ' + s.n;
- $('#dwhat').textContent = s.w;
- $('#daddr').textContent = 'https://' + s.d;
- $('#dfake').textContent = s.f ? 'Fakes like ' + s.f + ' are traps.' : '';
- $('#dgo').href = 'https://' + s.d;
- if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+ $('#dt').textContent = 'Opening ' + (s.n || s.d);
+ $('#da').textContent = 'https://' + s.d;
+ $('#dg').href = 'https://' + s.d;
+ dlg.showModal ? dlg.showModal() : dlg.setAttribute('open','');
 });
-const closeDlg = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
-$('#dclose').addEventListener('click', closeDlg);
-$('#dgo').addEventListener('click', () => setTimeout(closeDlg, 50));
-dlg.addEventListener('click', e => { if(e.target===dlg) closeDlg(); });
+$('#dc').addEventListener('click', closeD);
+$('#dg').addEventListener('click', () => setTimeout(closeD, 50));
+dlg.addEventListener('click', e => { if(e.target===dlg) closeD(); });
 
 /* ---------- link checker ---------- */
-const TRUSTED = SITES.map(s => s.d.replace(/^(www|store|classroom)\./,'')).concat(['steamcommunity.com','google.com','microsoft.com','paypal.com','netflix.com','spotify.com','twitch.tv','x.com','reddit.com','gc.ca','discord.gg','discordapp.com','youtu.be','facebook.com','whatsapp.com','fortnite.com','pinterest.com']);
-const BRANDS = {roblox:'roblox.com',steam:'steampowered.com',steampowered:'steampowered.com',steamcommunity:'steamcommunity.com',discord:'discord.com',instagram:'instagram.com',insta:'instagram.com',tiktok:'tiktok.com',snapchat:'snapchat.com',youtube:'youtube.com',google:'google.com',apple:'apple.com',icloud:'apple.com',amazon:'amazon.ca',epicgames:'epicgames.com',fortnite:'fortnite.com',minecraft:'minecraft.net',paypal:'paypal.com',netflix:'netflix.com',canadapost:'canadapost-postescanada.ca',microsoft:'microsoft.com',nintendo:'nintendo.com',playstation:'playstation.com',xbox:'xbox.com',bestbuy:'bestbuy.ca',spotify:'spotify.com',twitch:'twitch.tv'};
-const SHORT = ['bit.ly','tinyurl.com','t.co','cutt.ly','goo.gl','is.gd','rb.gy','ow.ly','shorturl.at','tiny.cc','s.id'];
-const RISKY_TLD = ['zip','mov','xyz','top','click','icu','tk','gq','ml','cf','ga','loan','work','rest','gift','gg','ru','cn','buzz','cam','monster','live','info','link','support'];
-const BAIT = ['free','robux','vbucks','v-bucks','nitro','gift','claim','verify','login','signin','prize','giveaway','winner','reward','skins','unlock','suspend','urgent','password','account-locked','bonus','generator','hack'];
-const TWO = ['gc.ca','co.uk','com.au','bc.ca','on.ca','qc.ca','ab.ca'];
-
-function lev(a,b){ const m=a.length,n=b.length; if(Math.abs(m-n)>2) return 9; let p=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
-const norm = s => s.toLowerCase().replace(/rn/g,'m').replace(/vv/g,'w').replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t').replace(/\$/g,'s');
-const isTrusted = h => TRUSTED.some(d => h===d || h.endsWith('.'+d));
-function regDomain(h){ const p=h.split('.'); const last2=p.slice(-2).join('.'); return TWO.includes(last2) ? p.slice(-3).join('.') : last2; }
+const SHORT = ['bit.ly','tinyurl.com','t.co','cutt.ly','goo.gl','is.gd','rb.gy','ow.ly','shorturl.at','tiny.cc','s.id','t.ly'];
+const ANYONE = ['amazonaws.com','azurewebsites.net','herokuapp.com','replit.app','r2.dev','ngrok-free.app','webflow.io','framer.website','blogspot.com','wordpress.com','tumblr.com','weebly.com','wixsite.com','github.io','sites.google.com','firebaseapp.com','web.app','netlify.app','vercel.app','pages.dev','glitch.me','godaddysites.com','square.site','myshopify.com','carrd.co','notion.site','000webhostapp.com','forms.gle','docs.google.com'];
+const RISKY = ['zip','mov','xyz','top','click','icu','tk','gq','ml','cf','ga','loan','work','rest','gift','ru','cn','buzz','cam','monster','info','link','support','shop','online','site','live','vip','win'];
+const BAIT = ['free','robux','vbucks','v-bucks','nitro','gift','claim','verify','login','signin','prize','giveaway','winner','reward','skins','unlock','suspend','urgent','password','locked','bonus','generator','refund','payment','delivery'];
+const GLUE = /^(free|gift|gifts|login|support|help|verify|secure|account|billing|rewards?|promo|codes?|skins?|nitro|robux|vbucks|app|online|official|security|update|team|claim|pay|refund|prize|giveaway|id|card|bonus|store|shop)+$/;
+const TWO = ['gc.ca','co.uk','com.au','ac.uk','gov.uk','bc.ca','on.ca','qc.ca','ab.ca','co.nz','com.br'];
+const owner = h => { const p=h.split('.'); return TWO.includes(p.slice(-2).join('.')) ? p.slice(-3).join('.') : p.slice(-2).join('.'); };
+const norm = s => s.toLowerCase().replace(/rn/g,'m').replace(/vv/g,'w').replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t');
+function lev(a,b){ if(Math.abs(a.length-b.length)>2) return 9; let p=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[b.length]; }
+const onList = h => { for(let x=h; x.includes('.'); x=x.slice(x.indexOf('.')+1)) if(DOMS.has(x)) return x; return null; };
 
 function check(raw){
- raw = raw.trim();
- if(!raw) return null;
- let s = raw; if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = 'https://' + s;
- let u; try { u = new URL(s); } catch { return {v:'none',t:'That doesn\'t look like a link',f:[['n','Check you pasted the whole thing, starting with https:// or www.']]}; }
+ let s = raw.trim(); if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = 'https://' + s;
+ let u; try { u = new URL(s); } catch { return null; }
  const h = u.hostname.toLowerCase().replace(/^www\./,'');
- const full = (u.hostname + u.pathname + u.search).toLowerCase();
- const F = []; // [level, text]
- const trusted = isTrusted(h);
- if(/^[0-9.]+$/.test(h) || h.includes(':')) F.push(['d','Uses a raw number address instead of a name. Real companies don\'t do this.']);
- if(raw.includes('@') && /^[^/]*\/\/[^/]*@/.test(s)) F.push(['d','Has an @ sign in the address. Everything before the @ is a disguise; the real site comes after it.']);
- if(h.includes('xn--')) F.push(['d','Uses look-alike foreign letters (punycode) to imitate a real name.']);
- if(!trusted){
-  const tokens = h.split(/[.-]/).filter(Boolean);
-  const seen = new Set();
-  for(const t of tokens){ const nt = norm(t);
-   for(const b in BRANDS){ if(seen.has(BRANDS[b])) continue;
-    const hit = t===b || nt===b || (b.length>=5 && (t.startsWith(b)||nt.startsWith(b))) || (b.length>=6 && lev(nt,b)<=(b.length>8?2:1));
-    if(hit){ seen.add(BRANDS[b]); F.push(['d',`Pretends to be ${b[0].toUpperCase()+b.slice(1)}, but the real site is ${BRANDS[b]}. This address is really owned by ${regDomain(h)}.`]); }
+ if(!h.includes('.')) return null;
+ const full = (h + u.pathname + u.search).toLowerCase();
+ const F = []; let like = null;
+ const host = ANYONE.find(a => h===a || h.endsWith('.'+a));
+ const real = host ? null : onList(h);
+ if(/^[\d.]+$/.test(h)) F.push(['d','It\'s a number address, not a name. Real companies don\'t send you these.']);
+ if(/^[^/]*\/\/[^/]*@/.test(s)) F.push(['d','It has an @ in the address. Everything before the @ is a disguise.']);
+ if(h.includes('xn--')) F.push(['d','It uses letters from other alphabets that look like normal ones.']);
+ if(host && (h!==host || u.pathname.length>1)) F.push(['c',`Anyone can make a free page on ${host}. Being on ${host} doesn't make it official.`]);
+ if(!real){
+  const toks = h.split(/[.-]/).filter(t => t.length>=3);
+  for(const t of toks){ const nt = norm(t);
+   for(const x of BRANDS){
+    if(owner(h)===x.d) continue;
+    const hit = t===x.b || nt===x.b || (x.b.length>=4 && nt.startsWith(x.b) && GLUE.test(nt.slice(x.b.length))) || (x.b.length>=6 && lev(nt,x.b)<=(x.b.length>8?2:1));
+    if(hit){ like = x.d; F.push(['d',`It uses the name "${x.b}" but the real site is ${x.d}. This page is owned by ${owner(h)}.`]); break; }
    }
+   if(like) break;
   }
  }
- if(SHORT.includes(h)) F.push(['c','It\'s a shortened link, so you can\'t see where it really goes. Ask the sender or skip it.']);
+ if(SHORT.includes(h)) F.push(['c','It\'s a short link, so you can\'t see where it goes.']);
  const tld = h.split('.').pop();
- if(!trusted && RISKY_TLD.includes(tld)) F.push(['c',`Ends in .${tld}, an ending that scam sites use a lot because it's cheap.`]);
- const baits = BAIT.filter(w => full.includes(w));
- if(baits.length) F.push([trusted?'n':'c',`Uses bait words: ${baits.slice(0,4).join(', ')}. "Free" and "verify now" are how scams hook you.`]);
- if(u.protocol==='http:') F.push(['c','Starts with http, not https, so anything you type can be read by others on the network.']);
- if(!trusted && h.split('.').length>3) F.push(['c','Has lots of dots. The real owner is only the last part: '+regDomain(h)+'.']);
- if(!trusted && (h.match(/-/g)||[]).length>=2) F.push(['c','Has several hyphens. Scam sites glue words together like free-robux-roblox.']);
- const d = F.some(x=>x[0]==='d'), c = F.some(x=>x[0]==='c');
- const owner = regDomain(h);
- if(d) return {v:'danger',t:'Danger: don\'t click this',h,f:F};
- if(trusted && !c) return {v:'safe',t:'This is a real, official site',h,f:[['s',`${owner} is on the trusted list.`],...F]};
- if(trusted) return {v:'caution',t:'Real site, but be careful',h,f:[['s',`${owner} is on the trusted list.`],...F]};
- if(c) return {v:'caution',t:'Suspicious: think twice',h,f:F};
- return {v:'none',t:'No red flags found, but that\'s not a promise',h,f:[['n',`This site, ${owner}, isn't on our trusted list. Search for the company yourself instead of using the link.`]]};
+ if(!real && RISKY.includes(tld)) F.push(['c',`It ends in .${tld}. Scam sites use cheap endings like this a lot.`]);
+ const bait = BAIT.filter(w => full.includes(w));
+ if(bait.length && !real) F.push(['c',`Bait words: ${bait.slice(0,4).join(', ')}.`]);
+ if(u.protocol==='http:') F.push(['c','It starts with http instead of https, so what you type isn\'t protected.']);
+ if(!real && (h.match(/-/g)||[]).length>=2) F.push(['c','Lots of hyphens. Scam sites glue words together like free-robux-roblox.']);
+ const d = F.some(f=>f[0]==='d'), c = F.some(f=>f[0]==='c');
+ if(d) return {v:'danger',t:'Don\'t click this',h,F,like};
+ if(real && !c) return {v:'safe',t:'This is a real site',h,F:[['s',`${real} is on our list of ${fmtN(SITES.length)} checked sites.`]]};
+ if(real) return {v:'caution',t:'Real site, but be careful',h,F:[['s',`${real} is on our list.`],...F]};
+ if(c) return {v:'caution',t:'Looks suspicious',h,F};
+ return {v:'none',t:'Not on our list',h,F:[['n',`We don't have ${owner(h)} on our list, and we didn't find obvious red flags. That doesn't make it safe. Search for the company's name instead of using the link.`]]};
 }
-const ICON = {danger:'!',caution:'?',safe:'✓',none:'i'};
-function showCheck(){
- const r = check($('#url').value);
- if(!r){ $('#verdict').innerHTML=''; return; }
- $('#verdict').innerHTML = `<div class="verdict ${r.v}"><div class="dot" aria-hidden="true">${ICON[r.v]}</div><div>
-  <h3>${esc(r.t)}</h3>${r.h?`<div class="host">${esc(r.h)}</div>`:''}
-  <ul class="flags">${r.f.map(x=>`<li class="${x[0]}">${esc(x[1])}</li>`).join('')}</ul></div></div>`;
+const looksLikeLink = q => /\.[a-z]{2,}/i.test(q) || /^https?:/i.test(q);
+function onSearch(){
+ const q = $('#q').value.trim();
+ const r = q && looksLikeLink(q) ? check(q) : null;
+ const ic = {danger:'!',caution:'?',safe:'✓',none:'i'};
+ $('#verdict').innerHTML = r ? `<div class="verdict ${r.v}"><h3><i aria-hidden="true">${ic[r.v]}</i>${esc(r.t)}</h3>
+  <div class="mono small">${esc(r.h)}</div>
+  <ul class="flags">${r.F.map(f => f[0]==='s'?`<li class="s"><span>${esc(f[1])}</span></li>`:`<li>${esc(f[1])}</li>`).join('')}</ul>
+  ${r.like?`<button type="button" class="y" data-like="${esc(r.like)}">Go to the real ${esc(r.like)} instead</button>`:''}</div>` : '';
+ shown = 50; drawList();
 }
-const EX = ['http://free-robux-roblox.click/login','https://steamcommunlty.com/gift/claim','https://www.roblox.com/home','https://dlscord-gift.com/nitro','bit.ly/3xFreeSkins','https://www.instagram.com/accounts/login','https://canadapost-redeliver.info/pay'];
-$('#chips').innerHTML = 'Try: ' + EX.map(x=>`<button type="button" data-u="${esc(x)}">${esc(x.replace(/^https?:\/\/(www\.)?/,''))}</button>`).join('');
-$('#chips').addEventListener('click', e => { const b=e.target.closest('button'); if(b){ $('#url').value=b.dataset.u; showCheck(); } });
-$('#cform').addEventListener('submit', e => { e.preventDefault(); showCheck(); });
+$('#q').addEventListener('input', onSearch);
+$('#sform').addEventListener('submit', e => { e.preventDefault(); onSearch(); });
+$('#verdict').addEventListener('click', e => { const b=e.target.closest('[data-like]'); if(b){ $('#q').value=b.dataset.like; cat=-1; drawCats(); onSearch(); } });
+$('#tries').addEventListener('click', e => { const b=e.target.closest('button'); if(b){ $('#q').value=b.textContent; onSearch(); } });
 
-/* ---------- game ---------- */
+/* ---------- quiz ---------- */
 const MSGS = [
- {app:'Instagram',via:'Direct message',from:'instagram.verify.team',av:'#e1306c',b:['Your account has been reported for copyright violation. Verify your identity within 24 hours or your account will be permanently deleted.','insta-verify-help.com/appeal'],a:'scam',fl:['Instagram does not send warnings through DMs; they show up in your account settings.','The link goes to insta-verify-help.com, not instagram.com.','The 24-hour deadline is fake urgency to make you panic.']},
- {app:'Messages',via:'Text message',from:'+1 (555) 014-2290',av:'#da291c',b:['Canada Post: your package is on hold because of an unpaid $1.99 redelivery fee. Pay now:','canadapost-redeliver.info'],a:'scam',fl:['A random number, not an official short code.','The real site is canadapost-postescanada.ca.','A tiny fee is the trick: they want your card number, not $1.99.']},
- {app:'Discord',via:'DM from a friend',from:'jayden_09',av:'#5865f2',b:['bro steam is giving away 3 months of nitro free, grab it before it ends','dlscord-gift.com/claim'],a:'scam',fl:['dlscord with an L is a lookalike of discord.','Your friend\'s account was probably hacked; that\'s how these spread.','Real Nitro gifts show up as an embed inside Discord, not a website link.']},
- {app:'Messages',via:'Text message',from:'Google',av:'#4285f4',b:['G-482913 is your Google verification code. Don\'t share it with anyone.'],a:'safe',ctx:'You just tried to log in to your own Google account on a new laptop.',fl:['You asked for this code a second ago, so it\'s expected.','It doesn\'t ask you to click or reply.','Safe only for you: if anyone asks you for this code, that\'s a scam.']},
- {app:'Roblox',via:'In-game chat',from:'RobloxAdmin_Official',av:'#e2231a',b:['hey I work for roblox. tell me ur password and I\'ll add 10,000 robux to ur account as a reward for being a top player'],a:'scam',fl:['Real staff never ask for your password. Ever.','Anyone can put "Admin" or "Official" in a username.','Free Robux is the most common bait on the platform.']},
- {app:'Gmail',via:'Email',from:'Google Classroom <no-reply@classroom.google.com>',av:'#1e8e3e',b:['Ms. Patel posted a new assignment in Robo 8: "Unit 4 reflection". Due Friday.','classroom.google.com'],a:'safe',ctx:'You are in Ms. Patel\'s Robo 8 class.',fl:['Sent from classroom.google.com, the real address.','It matches a class you are actually in.','No pressure, no prize, no password request. Still smart to open Classroom yourself.']},
- {app:'Messages',via:'Text message',from:'+1 (555) 019-7731',av:'#6b7d93',b:['Hey it\'s Coach Mike, this is my new number. Can you grab two $50 Apple gift cards for the team? Send me pics of the codes, I\'ll pay you back Monday'],a:'scam',fl:['"New number" lets anyone pretend to be someone you know.','Gift cards are untraceable, so scammers love them.','Check by calling or asking your coach in person, using the number you already have.']},
- {app:'Instagram',via:'Direct message',from:'apple.giveaways.official',av:'#9aa6b2',b:['CONGRATS! You were picked as a winner of our iPhone 17 giveaway! Just DM your address and pay $9.99 shipping to claim'],a:'scam',fl:['You can\'t win a contest you never entered.','Real companies don\'t charge you to receive a prize.','apple.giveaways.official is just a random account name.']},
- {app:'Steam',via:'Chat from new friend',from:'xX_Rekt_Xx',av:'#66c0f4',b:['yo sorry i accidentally reported ur account for fraud, it\'s gonna get banned. message this steam admin on discord asap so they can fix it: steam_support#0001'],a:'scam',fl:['A famous Steam scam: the "admin" asks for your login or makes you "verify" by sending items.','Steam support only works through help.steampowered.com, never Discord.','Panic is the whole trick.']},
- {app:'Snapchat',via:'Chat',from:'lily.k_15',av:'#fffc00',b:['heyy we met in that fortnite lobby lol. ur cute. im 15 too. can u send me a pic? just between us'],a:'scam',fl:['You can\'t confirm who someone online really is or how old they are.','"Just between us" is a pressure tactic to keep you from telling anyone.','Pics can be used to blackmail you (sextortion). Don\'t send, block, report and tell a trusted adult.']}
+ {app:'Instagram',via:'Message request',from:'instagram.verify.team',av:'#e1306c',b:['Your account has been reported for copyright violation. Verify your identity within 24 hours or your account will be permanently deleted.','insta-verify-help.com/appeal'],a:'scam',fl:['Instagram doesn\'t send warnings in DMs. They show up in your settings.','The link goes to insta-verify-help.com, not instagram.com.','"24 hours or deleted" is there to make you panic.']},
+ {app:'Messages',via:'Text',from:'+1 (555) 014-2290',av:'#da291c',b:['Canada Post: your package is on hold due to an unpaid $1.99 redelivery fee. Pay now:','canadapost-redeliver.info'],a:'scam',fl:['Random phone number.','The real site is canadapost-postescanada.ca.','They don\'t want $1.99. They want your card number.']},
+ {app:'Discord',via:'DM from a friend',from:'jayden_09',av:'#5865f2',b:['bro steam is giving away 3 months of nitro free, grab it before it ends','dlscord-gift.com/claim'],a:'scam',fl:['"dlscord" with an L is a fake.','Your friend\'s account was probably hacked. This is how it spreads.','Real Nitro gifts show up inside Discord, not as a website.']},
+ {app:'Messages',via:'Text',from:'Google',av:'#4285f4',b:['G-482913 is your Google verification code. Don\'t share it with anyone.'],a:'safe',ctx:'You just tried to log in to your own Google account on a new laptop.',fl:['You asked for this code a second ago.','It doesn\'t ask you to click or reply.','If anyone ever asks you for this code, that\'s the scam.']},
+ {app:'Roblox',via:'Game chat',from:'RobloxAdmin_Official',av:'#e2231a',b:['hey I work for roblox. tell me ur password and I\'ll add 10,000 robux to ur account for being a top player'],a:'scam',fl:['Real staff never ask for your password.','Anyone can put "Admin" or "Official" in a username.','Free Robux is the most common bait there is.']},
+ {app:'Gmail',via:'Email',from:'Google Classroom <no-reply@classroom.google.com>',av:'#1e8e3e',b:['Your teacher posted a new assignment in Robo 8: "Unit 4 reflection". Due Friday.','classroom.google.com'],a:'safe',ctx:'You\'re in this class.',fl:['It comes from classroom.google.com, the real address.','It matches a class you\'re actually in.','No rush, no prize, no password request. You can still open Classroom yourself to be sure.']},
+ {app:'Messages',via:'Text',from:'+1 (555) 019-7731',av:'#6b7280',b:['Hey it\'s Coach Mike, new number. Can you grab two $50 Apple gift cards for the team? Send pics of the codes, I\'ll pay you back Monday'],a:'scam',fl:['"New number" lets anyone pretend to be someone you know.','Gift cards can\'t be traced or refunded.','Call your coach on the number you already have.']},
+ {app:'Instagram',via:'Message request',from:'apple.giveaways.official',av:'#9ca3af',b:['CONGRATS! You were picked as a winner of our iPhone 17 giveaway! DM your address and pay $9.99 shipping to claim'],a:'scam',fl:['You can\'t win a contest you didn\'t enter.','Real prizes don\'t cost money.','That\'s just a random account with "apple" in the name.']},
+ {app:'Steam',via:'Chat',from:'xX_Rekt_Xx',av:'#66c0f4',b:['yo sorry i accidentally reported ur account for fraud, its gonna get banned. message this steam admin on discord asap: steam_support#0001'],a:'scam',fl:['This is a well-known Steam scam.','Steam support only works through help.steampowered.com, never Discord.','The panic is the trick.']},
+ {app:'Snapchat',via:'Chat',from:'lily.k_15',av:'#facc15',b:['heyy we met in that fortnite lobby lol. ur cute. im 15 too. can u send me a pic? just between us'],a:'scam',fl:['You can\'t know who someone online really is or how old they are.','"Just between us" is meant to stop you telling anyone.','Pics get used for blackmail (sextortion). Don\'t send, block, report and tell an adult.']}
 ];
-let order=[], gi=0, score=0, picked=null, hist=[];
-function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function newGame(){ order=shuffle(MSGS.map((_,i)=>i)); gi=0; score=0; picked=null; hist=[]; drawGame(); }
-function drawGame(){
- if(gi>=order.length) return endGame();
- const m = MSGS[order[gi]];
- const linkify = t => /^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(t) ? `<a href="#game" onclick="return false">${esc(t)}</a>` : esc(t);
- $('#screen').innerHTML = `<div class="appbar"><div class="av" style="background:${m.av};color:${lum(m.av)>150?'#0a2540':'#fff'}">${esc(m.from.replace(/[^a-z]/i,'')[0]||'?').toUpperCase()}</div><div><div class="who">${esc(m.from)}</div><div class="via">${esc(m.app)} · ${esc(m.via)}</div></div></div>
-  <div class="msgs">${m.b.map(x=>`<div class="bubble">${linkify(x)}</div>`).join('')}</div>`;
- const prog = `<div class="prog">${order.map((_,i)=>`<i class="${i<gi?(hist[i]?'ok':'no'):i===gi?'now':''}"></i>`).join('')}</div>`;
- if(picked===null){
-  $('#gside').innerHTML = prog + `<h3>Message ${gi+1} of ${order.length}</h3>${m.ctx?`<p>${esc(m.ctx)}</p>`:'<p>Read it like it just landed on your phone. What do you do?</p>'}
-   <div class="choose"><button class="btn pink" type="button" data-a="scam">Scam or risky</button><button class="btn" type="button" data-a="safe">Safe</button></div>
-   <p class="note">Score so far: ${score} / ${gi}</p>`;
+let order=[], qi=0, score=0, pick=null, hist=[];
+const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function newQuiz(){ order=shuffle(MSGS.map((_,i)=>i)); qi=0; score=0; pick=null; hist=[]; drawQuiz(); }
+function dots(){ return `<div class="dots">${order.map((_,i)=>`<i class="${i<qi||(i===qi&&pick)?(hist[i]?'ok':'no'):i===qi?'now':''}"></i>`).join('')}</div>`; }
+function drawQuiz(){
+ if(qi>=order.length) return endQuiz();
+ const m = MSGS[order[qi]];
+ const lk = t => /^[a-z0-9.-]+\.[a-z]{2,}(\/\S*)?$/i.test(t) ? `<u>${esc(t)}</u>` : esc(t);
+ const light = ['#facc15','#9ca3af','#66c0f4'].includes(m.av);
+ $('#screen').innerHTML = `<div class="appbar"><div class="av" style="background:${m.av};color:${light?'#111':'#fff'}">${esc(m.from.replace(/[^a-z]/ig,'')[0]||'?').toUpperCase()}</div><div><div class="who">${esc(m.from)}</div><div class="via">${esc(m.app)} · ${esc(m.via)}</div></div></div><div class="msgs">${m.b.map(x=>`<div class="bub">${lk(x)}</div>`).join('')}</div>`;
+ if(!pick){
+  $('#qside').innerHTML = dots() + `<h3>Message ${qi+1} of ${order.length}</h3><p>${m.ctx?esc(m.ctx):'This just showed up on your phone.'}</p>
+   <div class="pick"><button type="button" class="k" data-a="scam">Scam</button><button type="button" data-a="safe">Safe</button></div><p class="small mut">Score: ${score}/${qi}</p>`;
  } else {
-  const ok = picked===m.a;
-  $('#gside').innerHTML = prog + `<div class="result ${ok?'ok':'no'}"><h3>${ok?'Nice catch.':'Not quite.'} This one is ${m.a==='scam'?'a scam':'safe'}.</h3>
-   <ul class="flags">${m.fl.map(x=>`<li class="${m.a==='scam'?'d':'s'}">${esc(x)}</li>`).join('')}</ul></div>
-   <div class="choose"><button class="btn" type="button" id="next">${gi+1<order.length?'Next message':'See my score'}</button></div>`;
+  const ok = pick===m.a;
+  $('#qside').innerHTML = dots() + `<div class="res ${ok?'ok':'no'}"><h3>${ok?'Correct.':'Wrong.'} It's ${m.a==='scam'?'a scam':'safe'}.</h3><ul class="flags">${m.fl.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+   <div class="pick"><button type="button" class="y" id="next">${qi+1<order.length?'Next message':'See score'}</button></div>`;
   $('#next').focus({preventScroll:true});
  }
 }
-function endGame(){
- let best=0; try{ best=Math.max(+localStorage.getItem('ss-best')||0,score); localStorage.setItem('ss-best',best);}catch{}
- const lvl = score>=9?'Scam-proof. Share this with a friend who isn\'t.':score>=7?'Sharp eyes. Review the ones you missed.':score>=5?'Getting there. Scammers only need you to slip once.':'Scammers would love you. Try again and read the red flags.';
- $('#screen').innerHTML = `<div class="msgs" style="justify-content:center;align-items:center;text-align:center"><svg width="120" height="136" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28 6v10c0 8-5.6 14-13 17C7.6 30 2 24 2 16V6z" fill="#8fd3ff"/><path d="M15 1v32C7.6 30 2 24 2 16V6z" fill="#5fb4ea"/><path d="m9 17 4 4 8-9" stroke="#0a2540" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="font-size:20px">Round complete</b></div>`;
- $('#gside').innerHTML = `<div class="prog">${order.map((_,i)=>`<i class="${hist[i]?'ok':'no'}"></i>`).join('')}</div>
-  <div class="score">${score}/${order.length}</div><h3 style="margin-top:10px">${lvl}</h3>
-  <p class="note">${best?`Your best on this device: ${best}/${order.length}.`:''} The rule that catches almost all of them: <b>if a message makes you rush, gives you something free, or asks for a password, code, money or a pic, stop.</b></p>
-  <div class="choose"><button class="btn" type="button" id="again">Play again</button></div>`;
+function endQuiz(){
+ let best=score; try{ best=Math.max(+localStorage.getItem('ss-best')||0,score); localStorage.setItem('ss-best',best); }catch{}
+ const msg = score>=9?'You\'d be really hard to scam.':score>=7?'Pretty good. Look back at the ones you missed.':score>=5?'Okay, but scammers only need you to slip once.':'Read the red flags and try again.';
+ $('#screen').innerHTML = `<div class="msgs" style="align-items:center;justify-content:center;text-align:center"><b>Round over</b><span style="color:#5f6670;font-size:14px">${best?'Best on this device: '+best+'/10':''}</span></div>`;
+ $('#qside').innerHTML = dots() + `<div class="score">${score}/10</div><h3 style="margin-top:8px">${msg}</h3>
+  <p>The pattern in almost every scam: it rushes you, offers something free, or asks for a password, a code, money or a picture.</p>
+  <div class="pick"><button type="button" class="y" id="again">Play again</button></div>`;
 }
-$('#gside').addEventListener('click', e => {
+$('#qside').addEventListener('click', e => {
  const b = e.target.closest('button'); if(!b) return;
- if(b.dataset.a){ picked=b.dataset.a; const ok=picked===MSGS[order[gi]].a; hist[gi]=ok; if(ok) score++; drawGame(); }
- else if(b.id==='next'){ gi++; picked=null; drawGame(); }
- else if(b.id==='again'){ newGame(); }
+ if(b.dataset.a){ pick=b.dataset.a; hist[qi] = pick===MSGS[order[qi]].a; if(hist[qi]) score++; drawQuiz(); }
+ else if(b.id==='next'){ qi++; pick=null; drawQuiz(); }
+ else if(b.id==='again') newQuiz();
 });
 
 /* ---------- passwords ---------- */
-const COMMON = ['password','123456','12345678','qwerty','abc123','111111','iloveyou','letmein','monkey','dragon','football','baseball','soccer','hockey','basketball','princess','sunshine','welcome','admin','login','master','shadow','superman','batman','pokemon','roblox','minecraft','fortnite','starwars','hello','freedom','whatever','qazwsx','trustno1','000000','654321','asdf','zxcvbn','pass'];
-const WORDS = 'otter canoe maple glacier pickle rocket lantern cactus thunder violin pebble walrus comet orbit falcon mango tundra puzzle saddle ember harbor jigsaw kettle lagoon meadow nectar oyster parrot quartz raven salmon tulip umbrella velvet wizard yodel zephyr anchor banjo cobalt dynamo eclipse fjord gecko hammock igloo jungle koala lilac marble nimbus omelet panda quiver ripple sphinx tadpole unicorn vortex waffle yak zigzag acorn bison cello dingo easel ferret goblet hazel iris jackal kayak llama magnet noodle opal pretzel quokka radish scooter tango uplink voyage willow yeti zinnia badger crater dolphin elbow fossil gravel husky inkwell juniper kiwi lobster mosaic nutmeg orchid pepper quilt rhino sprout toucan urchin vapor wombat'.split(' ');
-function fmt(sec){ if(sec<1) return 'instantly'; const u=[['century',3153600000],['year',31536000],['month',2592000],['day',86400],['hour',3600],['minute',60],['second',1]]; if(sec>3153600000*1000) return 'longer than humans have existed'; for(const [n,s] of u){ if(sec>=s){ const v=Math.floor(sec/s); return v+' '+(n==='century'?(v>1?'centuries':'century'):n+(v>1?'s':'')); } } }
+const COMMON = ['password','123456','qwerty','abc123','111111','iloveyou','letmein','monkey','dragon','football','baseball','soccer','hockey','basketball','princess','sunshine','welcome','admin','login','master','shadow','superman','batman','pokemon','roblox','minecraft','fortnite','starwars','hello','freedom','whatever','trustno1','000000','asdf','pass','canucks'];
+const WORDS = 'otter canoe maple glacier pickle rocket lantern cactus thunder violin pebble walrus comet orbit falcon mango tundra puzzle saddle ember harbor jigsaw kettle lagoon meadow nectar oyster parrot quartz raven salmon tulip umbrella velvet wizard zephyr anchor banjo cobalt dynamo eclipse fjord gecko hammock igloo jungle koala lilac marble nimbus omelet panda quiver ripple sphinx tadpole vortex waffle zigzag acorn bison cello dingo easel ferret goblet hazel iris jackal kayak llama magnet noodle opal pretzel quokka radish scooter tango voyage willow yeti badger crater dolphin fossil gravel husky juniper kiwi lobster mosaic nutmeg orchid pepper quilt rhino sprout toucan urchin wombat'.split(' ');
+function human(sec){ if(sec<1) return 'instantly'; if(sec>3.15e12) return 'basically never'; const u=[['year',31536000],['month',2592000],['day',86400],['hour',3600],['minute',60],['second',1]]; for(const [n,s] of u) if(sec>=s){ const v=Math.floor(sec/s); return 'in about '+fmtN(v)+' '+n+(v>1?'s':''); } }
 function pwCheck(){
- const p = $('#pwin').value, low = p.toLowerCase();
- const fl = [];
- let pool = 0;
- if(/[a-z]/.test(p)) pool+=26; if(/[A-Z]/.test(p)) pool+=26; if(/[0-9]/.test(p)) pool+=10; if(/[^a-zA-Z0-9]/.test(p)) pool+=33;
+ const p = $('#pw').value, low = p.toLowerCase(), L = [];
+ let pool = (/[a-z]/.test(p)?26:0)+(/[A-Z]/.test(p)?26:0)+(/\d/.test(p)?10:0)+(/[^a-zA-Z0-9]/.test(p)?33:0);
  let bits = p.length ? p.length*Math.log2(Math.max(pool,1)) : 0;
- const com = COMMON.filter(w => low.includes(w));
- if(com.length){ bits = Math.min(bits, 18 + (p.length-com[0].length)*3); fl.push(['bad',`Contains "${com[0]}", one of the first words hackers try.`]); }
- if(/(19|20)\d\d/.test(p)){ bits -= 8; fl.push(['bad','Has a year in it. Birth years are easy to guess from your profile.']); }
- if(/(.)\1\1/.test(p)){ bits -= 6; fl.push(['bad','Repeats the same character.']); }
- if(/(abc|123|234|345|456|567|678|789|qwe|asd|zxc)/i.test(p)){ bits -= 6; fl.push(['bad','Has a keyboard or number pattern.']); }
+ const com = COMMON.find(w => low.includes(w));
+ if(com){ bits = Math.min(bits, 18+(p.length-com.length)*3); L.push(['bad',`Has "${com}" in it, one of the first words that get tried.`]); }
+ if(/(19|20)\d\d/.test(p)){ bits-=8; L.push(['bad','Has a year in it, like a birth year.']); }
+ if(/(.)\1\1/.test(p)){ bits-=6; L.push(['bad','Repeats the same character.']); }
+ if(/(abc|123|234|345|456|567|678|789|qwe|asd|zxc)/i.test(p)){ bits-=6; L.push(['bad','Has a keyboard or number pattern.']); }
  bits = Math.max(0,bits);
- if(p.length<12) fl.push(['bad',`Only ${p.length} characters. Aim for 15 or more.`]); else fl.push(['good',`${p.length} characters long. Length beats complexity.`]);
- if(p.length>=15 && /[\s-]/.test(p)) fl.push(['good','Looks like a passphrase. Easy to remember, hard to crack.']);
- fl.push(['','Use it for one account only, so one leak can\'t unlock the rest.']);
- const sec = Math.pow(2,bits)/1e10/2;
- const pct = Math.min(100, bits/80*100);
- const col = bits<36?'var(--pink)':bits<60?'var(--sun)':'#2b8ad1';
- $('#pwbar').style.width = (p?Math.max(4,pct):0)+'%'; $('#pwbar').style.background = col;
- $('#pwtime').textContent = p ? 'Cracked ' + (sec<1?'instantly':'in about ' + fmt(sec)) : 'Type a password to test it';
- $('#pwsub').textContent = p ? (bits<36?'Weak: change it now.':bits<60?'Okay, but could be stronger.':'Strong.') : '';
- $('#pwflags').innerHTML = p ? fl.map(x=>`<li class="${x[0]}">${esc(x[1])}</li>`).join('') : '';
+ L.push(p.length<12 ? ['bad',`${p.length} characters. Go for 15 or more.`] : ['good',`${p.length} characters. Length matters most.`]);
+ if(p.length>=15 && /[\s-]/.test(p)) L.push(['good','Passphrase style: easy to remember, hard to guess.']);
+ L.push(['','Only use it on one account.']);
+ const col = bits<36?'var(--red)':bits<60?'var(--y)':'var(--ok)';
+ $('#pwbar').style.width = p ? Math.max(4,Math.min(100,bits/80*100))+'%' : '0';
+ $('#pwbar').style.background = col;
+ $('#pwtime').textContent = p ? 'Cracked ' + human(Math.pow(2,bits)/2e10) : 'Type something to test it';
+ $('#pwlist').innerHTML = p ? L.map(x=>`<li class="${x[0]}">${esc(x[1])}</li>`).join('') : '';
 }
-$('#pwin').addEventListener('input', pwCheck);
-$('#pwshow').addEventListener('change', e => { $('#pwin').type = e.target.checked ? 'text' : 'password'; });
+$('#pw').addEventListener('input', pwCheck);
+$('#pwshow').addEventListener('change', e => { $('#pw').type = e.target.checked?'text':'password'; });
 $('#gen').addEventListener('click', () => {
  const r = new Uint32Array(5); crypto.getRandomValues(r);
- const w = [0,1,2,3].map(i => WORDS[r[i]%WORDS.length]);
- w[1] = w[1][0].toUpperCase()+w[1].slice(1);
- $('#pwin').value = w.join('-') + '-' + (r[4]%90+10);
- $('#pwin').type='text'; $('#pwshow').checked=true; pwCheck();
+ const w = [0,1,2,3].map(i => WORDS[r[i]%WORDS.length]); w[2] = w[2][0].toUpperCase()+w[2].slice(1);
+ $('#pw').value = w.join('-')+'-'+(r[4]%90+10); $('#pw').type='text'; $('#pwshow').checked=true; pwCheck();
 });
-const TFA = [
- ['Instagram','Settings › Accounts Center › Password and security › Two-factor authentication'],
- ['Discord','User Settings › My Account › Enable Two-Factor Auth'],
- ['Roblox','Settings › Security › 2-Step Verification'],
- ['Steam','Install the Steam Mobile app and turn on Steam Guard'],
- ['Google / school email','myaccount.google.com › Security › 2-Step Verification']
-];
-$('#tfa').innerHTML = TFA.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join('');
+$('#tfa').innerHTML = [['Instagram','Settings › Accounts Center › Password and security › Two-factor authentication'],['Discord','User Settings › My Account › Enable Two-Factor Auth'],['Roblox','Settings › Security › 2-Step Verification'],['Steam','Get the Steam Mobile app and turn on Steam Guard'],['Google / school account','myaccount.google.com › Security › 2-Step Verification']].map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join('');
 
-/* ---------- uh-oh plan ---------- */
+/* ---------- help ---------- */
 const PLANS = {
- click:{l:'I clicked a link or typed my password',s:[
-  ['Close the page','Don\'t enter anything else, and don\'t download anything it offers.'],
-  ['Change that password now','Go to the real site yourself (use the trusted list). If you used it anywhere else, change it there too.'],
-  ['Log out other devices','Most apps have "log out of all sessions" in security settings. This kicks out anyone who got in.'],
-  ['Turn on 2FA','So even with your password, they can\'t get back in.'],
-  ['Run a virus scan','If you downloaded a file, scan it or ask an adult to check the device.'],
-  ['Tell someone and report it','Report the message in the app, and let a trusted adult know.']]},
- money:{l:'I sent money, gift cards or card info',s:[
-  ['Stop paying, no matter what they say','Scammers often come back asking for "one more fee" to fix things. It never ends.'],
-  ['Tell a parent or guardian right away','Speed matters. They can call the bank or card company to block or reverse the payment.'],
-  ['Contact the gift card company','Call the number on the back of the card or the store. Sometimes unused balances can be frozen.'],
-  ['Save everything','Screenshot the chat, the profile, the receipt and any links. Don\'t delete the conversation.'],
-  ['Report it','Report to the Canadian Anti-Fraud Centre (1-888-495-8501) and in the app where it happened.']]},
- hacked:{l:'My account got hacked',s:[
-  ['Use the official recovery page','Go to the real site\'s "Forgot password" or "Hacked account" help. Never use a "recovery" link someone sends you.'],
-  ['Warn your friends','Post or message from another account: "I got hacked, don\'t click anything from me." This stops the chain.'],
-  ['Change passwords everywhere you reused it','Start with your email, because email can reset everything else.'],
-  ['Turn on 2FA and check settings','Remove any email, phone number or connected app you don\'t recognise.'],
-  ['Check if your email leaked','Look it up on haveibeenpwned.com to see which old leaks it was in.']]},
- threat:{l:'Someone is threatening or blackmailing me',s:[
-  ['Stop replying and don\'t pay','Paying almost never makes it stop, it usually leads to more demands.'],
-  ['Don\'t delete anything','Screenshot the messages, their username and profile. This is evidence.'],
-  ['Block and report them','Use the app\'s report button, then block.'],
-  ['Tell a trusted adult today','You are not in trouble. This is a crime against you, and adults can help fast.'],
-  ['Get expert help','Cybertip.ca takes reports, and NeedHelpNow.ca helps get images taken down. Call 911 if you feel unsafe.']]}
+ click:['I clicked a link or typed my password',[
+  ['Close the page','Don\'t type anything else or download anything.'],
+  ['Change that password','Go to the real site yourself (search it on the Sites tab). Change it anywhere else you used it too.'],
+  ['Log out everywhere','Most apps have "log out of all devices" in security settings.'],
+  ['Turn on 2FA','Then a stolen password isn\'t enough to get in.'],
+  ['Scan for viruses','If you downloaded something, scan it or get an adult to check the device.'],
+  ['Report it and tell someone','Report the message in the app and tell a trusted adult.']]],
+ money:['I sent money, gift cards or card info',[
+  ['Stop paying','They\'ll ask for "one more fee" to fix it. It never ends.'],
+  ['Tell a parent right away','The faster the bank or card company knows, the better the chance of stopping it.'],
+  ['Call the gift card company','Use the number on the back of the card. Unused balances can sometimes be frozen.'],
+  ['Save everything','Screenshot the chat, their profile and any receipts. Don\'t delete the conversation.'],
+  ['Report it','Canadian Anti-Fraud Centre at 1-888-495-8501, and in the app it happened on.']]],
+ hacked:['My account got hacked',[
+  ['Use the real recovery page','Go to the official site\'s "forgot password" or "hacked account" page. Never use a recovery link someone sends you.'],
+  ['Warn your friends','Tell them from another account not to click anything from you.'],
+  ['Change your passwords','Start with your email, since it can reset everything else.'],
+  ['Turn on 2FA and check settings','Remove any email, phone number or app you don\'t recognise.'],
+  ['Check for leaks','Look up your email on haveibeenpwned.com.']]],
+ threat:['Someone is threatening or blackmailing me',[
+  ['Stop replying and don\'t pay','Paying almost never makes it stop.'],
+  ['Don\'t delete anything','Screenshot the messages and their profile. It\'s evidence.'],
+  ['Block and report them','Use the report button in the app, then block.'],
+  ['Tell a trusted adult today','You\'re not in trouble. This is a crime against you.'],
+  ['Get help','Cybertip.ca takes reports and NeedHelpNow.ca helps get pictures taken down. Call 911 if you feel unsafe.']]]
 };
-let plan = 'click';
+let plan='click';
 function drawPlan(){
- $('#sit').innerHTML = Object.entries(PLANS).map(([k,p])=>`<button type="button" data-p="${k}" aria-pressed="${k===plan}">${p.l}</button>`).join('');
- $('#steps').innerHTML = PLANS[plan].s.map((x,i)=>`<li><input type="checkbox" id="st${i}"><label for="st${i}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></label></li>`).join('');
+ $('#sits').innerHTML = Object.entries(PLANS).map(([k,p])=>`<button type="button" data-p="${k}" aria-pressed="${k===plan}">${p[0]}</button>`).join('');
+ $('#steps').innerHTML = PLANS[plan][1].map((s,i)=>`<li><input type="checkbox" id="s${i}"><label for="s${i}"><b>${esc(s[0])}</b><span class="mut">${esc(s[1])}</span></label></li>`).join('');
 }
-$('#sit').addEventListener('click', e => { const b=e.target.closest('button'); if(b){ plan=b.dataset.p; drawPlan(); } });
-$('#steps').addEventListener('change', e => { e.target.closest('li').classList.toggle('done', e.target.checked); });
+$('#sits').addEventListener('click', e => { const b=e.target.closest('button'); if(b){ plan=b.dataset.p; drawPlan(); } });
+$('#steps').addEventListener('change', e => e.target.closest('li').classList.toggle('done', e.target.checked));
 
-/* ---------- consequences ---------- */
+/* ---------- impact ---------- */
 const CHAINS = [
- {t:'Your hacked account scams your friends',k:'Social impact',c:'The choice: using the same easy password for Roblox, Discord and a random game-skins site.',
-  s:[['The choice','You reuse one password because it\'s easy to remember.'],['The leak','The small skins site gets breached. Your email and password are posted online.'],['The takeover','Bots try that pair on Discord and Instagram. It works. You\'re locked out.'],['The domino','Your account DMs every friend a "free Nitro" link. They trust you, so they click, and their accounts fall too.']],
-  fix:'Break the chain: a different passphrase for every account (a password manager helps) and 2FA on everything. Example from this app: message 3 in Scam or safe?'},
- {t:'Your posts become a scammer\'s cheat sheet',k:'Personal impact',c:'The choice: a public account showing your school, birthday, pet\'s name, team jersey and where you hang out.',
-  s:[['The choice','Posting is fun and you want people to find you.'],['The research','A scammer scrolls your profile and learns your school, friends, birthday and your dog\'s name.'],['The trick','They message you pretending to be a teammate, or guess security answers like "first pet".'],['The footprint','Screenshots last forever. Years later, old posts can show up for schools, scholarships or jobs.']],
-  fix:'Break the chain: set accounts to private, leave out school, location and birthday, and ask "would I be okay with a stranger or future boss seeing this?" before you post.'},
- {t:'Your old phone leaks data and poisons the ground',k:'Environmental impact',c:'The choice: grabbing a "free upgrade" deal and tossing the old phone in a drawer or the garbage.',
-  s:[['The choice','A DM promises a free new phone if you "just pay shipping". Or you upgrade every year.'],['The scam','Fake upgrade deals take card info. Real upgrades still leave an old phone behind.'],['The leak','Old phones that aren\'t wiped still hold photos, saved passwords and logins for whoever finds them.'],['The e-waste','In the garbage, batteries can start fires and metals like lead and mercury leak into soil and water.']],
-  fix:'Break the chain: keep devices longer, ignore "free phone" DMs, factory reset before giving one away, and drop old tech at a certified e-waste recycler (in BC, find one at recyclemyelectronics.ca).',
-  stat:'The world made about 62 million tonnes of e-waste in 2022, and only about 22% was properly collected and recycled (Global E-waste Monitor 2024, United Nations).'}
+ ['Your hacked account scams your friends','Social',
+  [['You reuse a password','Same one for Roblox, Discord and some random skins site.'],['That site gets hacked','Your email and password end up in a leaked list online.'],['Bots try it everywhere','It works on Discord. You\'re locked out.'],['Your friends get hit','Your account DMs everyone a "free Nitro" link. They trust you and click.']],
+  'Use a different password for every account (a password manager helps) and turn on 2FA. Message 3 in the quiz is this exact scam.'],
+ ['Your posts help scammers trick you','Personal',
+  [['You post a lot publicly','School, birthday, your dog\'s name, your team.'],['A scammer reads it all','They now know who your friends and coaches are.'],['They use it on you','A fake "coach" texts you, or they guess security questions like "first pet".'],['It sticks around','Screenshots don\'t go away. Old posts can come up later for jobs or scholarships.']],
+  'Make accounts private and leave out your school, location and birthday. Before posting, ask if you\'d be fine with a stranger seeing it.'],
+ ['Old phones leak data and pollute','Environmental',
+  [['A "free phone" deal shows up','Or you just upgrade every year.'],['The deal is a scam','Fake upgrade offers steal card info. Real upgrades still leave an old phone.'],['The old phone isn\'t wiped','Photos and saved logins are still on it for whoever finds it.'],['It ends up in the trash','Batteries can start fires and metals like lead and mercury get into soil and water.']],
+  'Keep devices longer, factory reset before getting rid of one, and recycle it properly. In BC, find a drop-off at recyclemyelectronics.ca.',
+  'About 62 million tonnes of e-waste were made worldwide in 2022 and only about 22% was properly recycled (UN Global E-waste Monitor 2024).']
 ];
-$('#chains').innerHTML = CHAINS.map(ch=>`<article class="chain"><header><h3>${ch.t}</h3><span class="tag">${ch.k}</span></header>
- <p class="choice">${esc(ch.c)}</p>
- <ol class="links">${ch.s.map(x=>`<li><span class="k">${x[0]}</span>${esc(x[1])}</li>`).join('')}</ol>
- <p class="fix">${esc(ch.fix)}</p>${ch.stat?`<p class="stat">${esc(ch.stat)}</p>`:''}</article>`).join('');
+$('#chains').innerHTML = CHAINS.map(c => `<article class="chain"><header><h3>${esc(c[0])}</h3><span class="pill">${c[1]} impact</span></header>
+ <ol class="flow">${c[2].map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ol>
+ <p class="fix"><b>Stop it:</b> ${esc(c[3])}</p>${c[4]?`<p class="small mut">${esc(c[4])}</p>`:''}</article>`).join('');
 
-/* ---------- boot ---------- */
-renderSites(); showCheck(); newGame(); pwCheck(); drawPlan();
+function facts(){
+ $('#facts').innerHTML = [[fmtN(SITES.length),'real websites on the list'],[CATS.length,'categories'],[SITES.filter(s=>s.star).length,'hand-checked by us, with known fakes']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+}
+
+/* ---------- start ---------- */
+route(); load(); newQuiz(); pwCheck(); drawPlan();
 }
 </script>
 </body>
