@@ -7,25 +7,31 @@ face with a light behind the textured side. Bright areas are thin, dark thick.
 Sharpening is ordinary unsharp masking of the photo's own pixels: nothing is
 generated or invented.
 
-Usage: python3 make_lithophane.py [photo] [outdir]
+Usage:
+  python3 make_lithophane.py                       # the merged 4-person photo, one panel
+  python3 make_lithophane.py --photo family_photo.jpg --crop-x 367 905 1443 1981 \
+      --crop-y 240 1000 --height-mm 300           # the 20-person photo as three panels
 """
+import argparse
 import io
 import os
-import sys
 import zipfile
 
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PHOTO = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "family_photo.jpg")
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out")
-
-# Photo pixels. The cuts sit in gaps between faces (checked by eye).
-CROP_X = (367, 905, 1443, 1981)  # left edge, cut 1, cut 2, right edge
-CROP_Y = (240, 1000)             # top (keeps the tallest cap), bottom (trims feet)
-IMG_H_MM = 300.0                 # picture height on each panel
-PITCH = 0.25                     # mm per grid point
+ap = argparse.ArgumentParser()
+ap.add_argument("--photo", default=os.path.join(HERE, "photos", "merged.jpg"))
+ap.add_argument("--out", default=os.path.join(HERE, "out"))
+ap.add_argument("--crop-x", type=int, nargs="+", default=[190, 1300],
+                help="left edge, any cut lines between panels, right edge (photo pixels)")
+ap.add_argument("--crop-y", type=int, nargs=2, default=[800, 1900], help="top, bottom (photo pixels)")
+ap.add_argument("--height-mm", type=float, default=200.0, help="picture height on each panel")
+ARGS = ap.parse_args()
+PHOTO, OUT = ARGS.photo, ARGS.out
+CROP_X, CROP_Y, IMG_H_MM = ARGS.crop_x, ARGS.crop_y, ARGS.height_mm
+PITCH = 0.2                      # mm per grid point
 BORDER_MM = 4.0                  # solid frame around each picture
 T_MIN, T_MAX = 0.8, 3.2          # thickness range in mm (bright -> thin, dark -> thick)
 MU = 1.0                         # light absorption of white PLA per mm (estimate)
@@ -145,7 +151,8 @@ def main():
         section = whole.crop((a, 0, b, whole.height))
         t = thickness(section, section.width * mm_per_px, IMG_H_MM)
         verts, F, vol = mesh(t)
-        name = f"grandma_lithophane_panel_{i + 1}_of_{len(CROP_X) - 1}"
+        n_p = len(CROP_X) - 1
+        name = "grandma_lithophane_panel" + (f"_{i + 1}_of_{n_p}" if n_p > 1 else "")
         path = os.path.join(OUT, name + ".3mf")
         write_3mf(path, name, verts, F)
         h, w = (np.array(t.shape) - 1) * PITCH
@@ -159,7 +166,7 @@ def main():
     for p in previews:
         sheet.paste(p, (x, 0)); x += p.width + gap
     sheet.save(os.path.join(OUT, "preview_backlit.png"))
-    print(f"faces print about {mm_per_px / (300 / 1560):.1f}x larger than the single-panel version")
+    print(f"{mm_per_px:.3f} mm per photo pixel")
 
 
 if __name__ == "__main__":
