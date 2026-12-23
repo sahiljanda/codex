@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the Punjabi gifts in SolidCraft (pip install solidcraft):
   python3 make_punjabi_gift.py lantern       phulkari lantern for an LED light
+  python3 make_punjabi_gift.py grandma       GRANDMA in English, hung from a stitched top line
   python3 make_punjabi_gift.py nani|dadi     "grandma" in Gurmukhi, standing letters
 Parts are modelled in SolidCraft, then fused into one clean solid for printing."""
 import os
@@ -64,29 +65,36 @@ def lantern():
 
 
 def word(key):
-    from punjabi_word_art import outline, stitches
+    from punjabi_word_art import grandma, outline, stitches
     T, FOOT_H, FOOT_D = 20.0, 5.0, 38.0
-    o = outline(WORDS[key]); st = stitches(o); x0, _, x1, _ = o.bounds
+    if key == "grandma": T, FOOT_H, FOOT_D = 16.0, 4.0, 32.0; o, st, cuts, shapes = grandma(); st = st + cuts
+    else: o = outline(WORDS[key]); st = stitches(o); shapes = [o]
+    x0, _, x1, _ = o.bounds; cx = (x0 + x1) / 2
     with sc.session(report=False) as d:
         c = d.cmd
-        c.sketch.create(plane="XY")
-        for r in [o.exterior] + list(o.interiors): c.sketch.spline.fit_tolerance(points=contour(r), tolerance=0.03, periodic=True)
-        c.sketch.finish(); c.solid.extrude(distance=T, body_name="Word", operation="new")
-        for r in (0.5, 0.3):
-            p = o.exterior.interpolate(0.4, normalized=True)
-            try: c.solid.fillet(edges=[[p.x, p.y, T]], radius=r, body="Word"); say("front edge rounded", r); break
-            except sc.SolidCraftError: pass
+        names = []
+        for i, q in enumerate(shapes):
+            n = "Word" if len(shapes) == 1 else f"Part {i+1}"; names.append(n)
+            c.sketch.create(plane="XY")
+            for r in [q.exterior] + list(q.interiors): c.sketch.spline.fit_tolerance(points=contour(r, 0.25), tolerance=0.03, periodic=True)
+            c.sketch.finish(); c.solid.extrude(distance=T, body_name=n, operation="new")
+            for ring_ in [q.exterior] + (list(q.interiors) if len(shapes) > 1 else []):
+                p = ring_.interpolate(0.4, normalized=True)
+                for r in (0.5, 0.3):
+                    try: c.solid.fillet(edges=[[p.x, p.y, T]], radius=r, body=n); break
+                    except sc.SolidCraftError: r = 0
+                say(n, "front edge rounded", r)
         c.sketch.create(plane={"origin": [0, 0, T - 1.6], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]})
         for s in st: c.sketch.line(points=ring(s))
-        c.sketch.finish(); c.solid.extrude(distance=5, operation="cut", targets=["Word"]); say(len(st), "stitches cut into the top line")
-        c.solid.box(length=400, width=30, height=80, corner=[-60, -30, -10], operation="cut", targets=["Word"])
+        c.sketch.finish(); c.solid.extrude(distance=5, operation="cut", targets=names); say(len(st), "stitches cut into the top line")
+        c.solid.box(length=400, width=30, height=80, corner=[-60, -30, -10], operation="cut", targets=names)
         c.solid.box(length=float(x1 - x0 - 8), width=FOOT_H, height=FOOT_D, corner=[float(x0 + 4), 0, 0], body_name="Foot", operation="new")
-        c.solid.fillet(edges=[[75, FOOT_H, FOOT_D]], radius=3, body="Foot")
-        c.appearance.assign(bodies=["Word", "Foot"], color=PINK)
+        c.solid.fillet(edges=[[float(cx), FOOT_H, FOOT_D]], radius=FOOT_H - 2, body="Foot")
+        c.appearance.assign(bodies=names + ["Foot"], color=PINK)
         c.file.save(path=os.path.join(OUT, f"{key}_punjabi_letters.sc"), overwrite=True)
         parts = os.path.join(OUT, f"_{key}_parts.3mf"); c.file.export(path=parts)
         d.screenshot(path=os.path.join(OUT, f"{key}_punjabi_letters.png"), source="model", width=1000, height=640, grid=False, axes=False,
-                     camera={"eye": [150, 105, 300], "target": [75, 33, 10], "up": [0, 1, 0], "fov": 0.36}); say("rendered")
+                     camera={"eye": [float(cx) + 60, 95, 330 + (60 if key == "grandma" else 0)], "target": [float(cx), 28, 10], "up": [0, 1, 0], "fov": 0.36}); say("rendered")
     fuse(parts, f"{key}_punjabi_letters")
 
 
