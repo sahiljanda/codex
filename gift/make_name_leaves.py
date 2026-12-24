@@ -17,7 +17,7 @@ from make_snow_letters import write_3mf
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "out")
 FONT = os.path.join(HERE, "fonts", "Pacifico-Regular.ttf")
 LEAF_T, RAISE = 2.4, 1.0
-PINK, WHITE = "#ea5a9c", "#fbfbfd"
+PINK = "#ea5a9c"
 
 
 def leaf(name, letter_h=15.0):
@@ -60,8 +60,8 @@ def main(names):
         base = trimesh.boolean.difference([base, text], engine="manifold")
         whole = trimesh.boolean.union([base, solid(word, LEAF_T - .3, RAISE + .5)], engine="manifold")
         assert whole.is_watertight and len(whole.split(only_watertight=False)) == 1
-        write_3mf(os.path.join(OUT, f"leaf_{n}.3mf"), [(f"{n} leaf", base, PINK), (f"{n} name", text, WHITE)])
-        base.export(os.path.join(OUT, f"_leaf_{n}.stl")); text.export(os.path.join(OUT, f"_name_{n}.stl"))
+        # one solid; for a white name, change filament at the top of the leaf (LEAF_T)
+        write_3mf(os.path.join(OUT, f"leaf_{n}.3mf"), [(f"{n} leaf", whole, PINK)])
         print(n, "size", whole.extents.round(0), "thinnest letter stroke about %.1f mm" % (2*next(r for r in np.arange(2, 0, -.05) if not word.buffer(-r).is_empty)), "%.0f g solid" % (whole.volume/1000*1.24))
 
 
