@@ -40,13 +40,15 @@ def flower(cx, cy, R):
     return holes
 
 
-def panel():
+def panel(flat=None):
+    """One wall. flat=height gives a straight top for the version with a roof."""
     half = SIDE/2; inner = half - 5.2
     # wall outline with a cusped, pointed arch on top (like a palace window)
     xs = np.linspace(-1, 1, 121); u = np.abs(xs)
     rise = (1 - u)**1.0*0.42 + np.where(u < 1, np.sqrt(np.clip(1 - u**1.7, 0, 1)), 0)*0.58
     top = H_EDGE + (H_PEAK - H_EDGE)*rise
     outline = Polygon([(-half, 0), (half, 0)] + [(x*half, y) for x, y in zip(xs[::-1], top[::-1])])
+    if flat: outline = box(-half, 0, half, flat)
 
     holes = []
     R = 20.0; c1, c2 = 34.8, 87.2
@@ -62,8 +64,17 @@ def panel():
         return [diamond(-inner + step*(i + .5), y, w, h) for i in range(n)]
     holes += band(8.2, 7, 4.2, 6.4) + band((c1 + c2)/2, 7, 4.2, 6.4) + band(113.8, 7, 4.2, 6.4)
     # a small bud in the arch
-    holes += [diamond(0, 125.0, 5.6, 9.6), diamond(-8.4, 122.8, 4.2, 6.4), diamond(8.4, 122.8, 4.2, 6.4)]
+    if not flat: holes += [diamond(0, 125.0, 5.6, 9.6), diamond(-8.4, 122.8, 4.2, 6.4), diamond(8.4, 122.8, 4.2, 6.4)]
     return outline, holes
+
+
+def box_panel():
+    """One wall of the keepsake box: a single flower with a row of stitches above and below."""
+    inner = SIDE/2 - 5.2; cy = 34.8; step = 2*inner/7
+    holes = flower(0, cy, 20.0)
+    holes += [diamond(sx*(inner - 2.4), cy + sy*18.4, 4.6, 6.4) for sx in (-1, 1) for sy in (-1, 1)]
+    holes += [diamond(-inner + step*(i + .5), y, 4.2, 6.4) for y in (9.4, 60.2) for i in range(7)]
+    return holes
 
 
 def check(outline, holes):
