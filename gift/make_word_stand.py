@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Stand for the framed photo with a slanted front: Family in Punjabi on the left, a
 heart, and Grandma on the right. White letters sit in the black front.
-Usage: python3 make_word_stand.py [--tray]   (--tray adds the open space for a light)"""
+Usage: python3 make_word_stand.py [--tray | --fast]
+  --tray adds the open space for a light; --fast is a low, slim version that prints quickly"""
 import os
 import sys
 
@@ -13,6 +14,8 @@ from trimesh.transformations import rotation_matrix as rot
 
 import make_nice_stand as ns
 import punjabi_word_art as art
+FAST = "--fast" in sys.argv
+if FAST: ns.H, ns.D = 22.6, 25.0
 from make_frame import FACE, IN_STAND, OUT, PANEL_H, PANEL_T, PANEL_W, frame
 from make_leaf_rose import WHITE, solid
 from make_snow_letters import write_3mf
@@ -20,14 +23,16 @@ from make_titled_frame import SCRIPT, heart, place, words
 
 BLACK = "#1a1a1a"
 TRAY = "--tray" in sys.argv
-if not TRAY: ns.D = 36.0          # solid and slimmer when there is no light inside
+if not TRAY and not FAST: ns.D = 36.0          # solid and slimmer when there is no light inside
 L, D, H = ns.L, ns.D, ns.H
-D0, D1, Z0, Z1 = 12.5, 1.6, 4.6, 26.4      # the slanted face: how far out, from which height to which
+D0, D1, Z0, Z1 = (12.5, 1.6, 4.6, 26.4) if not FAST else (11.5, 1.4, 2.6, 20.8)
+#     # the slanted face: how far out, from which height to which
 
 
 def outline():
     """(height, distance out): foot band, slanted panel, small rounded lip."""
-    p = [(0, D0 + .9), (.6, D0 + 1.5), (3.2, D0 + 1.5), (3.8, D0 + 1.1), (3.81, D0), (Z0, D0), (Z1, D1), (Z1 + .01, D1 - .7), (H - 1.2, D1 - .7)]
+    foot = [(0, D0 + .9), (.6, D0 + 1.5), (3.2, D0 + 1.5), (3.8, D0 + 1.1), (3.81, D0)] if not FAST else [(0, D0 - .3), (.3, D0)]
+    p = foot + [(Z0, D0), (Z1, D1), (Z1 + .01, D1 - .7), (H - 1.2, D1 - .7)]
     p += [(H - 1.2 + 1.2*np.sin(t), D1 - .7 - 1.2*(1 - np.cos(t))) for t in np.linspace(0, np.pi/2, 7)[1:]]
     out = [p[0]]
     for z, d in p[1:]: out.append((max(z, out[-1][0] + .004), d))
@@ -42,9 +47,9 @@ def on_front(shape, deep=1.4, up=0.8):
 
 def build():
     slope = np.hypot(Z1 - Z0, D0 - D1); mid = slope/2
-    fam = place(words(["ਪਰਿਵਾਰ"], art.FONT, 0), 70, 17.5, 60, mid)
-    gran = place(words(["Grandma"], SCRIPT, 0), 70, 18.5, L - 60, mid)
-    art2d = unary_union([fam, affinity.translate(heart(15), L/2, mid + .6), gran])
+    fam = place(words(["ਪਰਿਵਾਰ"], art.FONT, 0), 70, 17.5 if not FAST else 15.5, 60, mid)
+    gran = place(words(["Grandma"], SCRIPT, 0), 70, 18.5 if not FAST else 16.5, L - 60, mid)
+    art2d = unary_union([fam, affinity.translate(heart(15 if not FAST else 13.5), L/2, mid + .6), gran])
     assert art2d.bounds[1] > 1.5 and art2d.bounds[3] < slope - 1.5, "words too tall"
     print("Family %.0f x %.0f mm, Grandma %.0f x %.0f mm" % (fam.bounds[2]-fam.bounds[0], fam.bounds[3]-fam.bounds[1], gran.bounds[2]-gran.bounds[0], gran.bounds[3]-gran.bounds[1]))
     b, cx, back = ns.block, L/2, ns.SLOT_Y + ns.SLOT_W + 4
@@ -59,7 +64,7 @@ def build():
 if __name__ == "__main__":
     body, letters, whole = build()
     assert whole.is_watertight and body.is_watertight and letters.is_watertight and len(whole.split(only_watertight=False)) == 1
-    name = "word_stand" if TRAY else "solid_stand"
+    name = "word_stand" if TRAY else "fast_stand" if FAST else "solid_stand"
     write_3mf(os.path.join(OUT, name + "_two_color.3mf"), [("Stand black", body, BLACK), ("Letters white", letters, WHITE)])
     write_3mf(os.path.join(OUT, name + "_one_color.3mf"), [("Stand", whole, BLACK)])
     print("stand", whole.extents.round(0))
