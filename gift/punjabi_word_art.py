@@ -15,7 +15,7 @@ WIDTH = 150.0
 FLAT = 1.0
 
 
-def outline(word, font=FONT, width=None, rounding=0.7, spacing=0):
+def outline(word, font=FONT, width=None, rounding=0.7, spacing=0, scale=None):
     f = TTFont(font); gs, order = f.getGlyphSet(), f.getGlyphOrder()
     b = hb.Buffer(); b.add_str(word); b.guess_segment_properties()
     hb.shape(hb.Font(hb.Face(hb.Blob.from_file_path(font))), b)
@@ -45,7 +45,7 @@ def outline(word, font=FONT, width=None, rounding=0.7, spacing=0):
             shape = p if shape is None else (shape.difference(p) if shape.contains(p.representative_point()) else shape.union(p))
         shape = affinity.translate(shape, x + pos.x_offset, pos.y_offset)
         out = shape if out is None else out.union(shape); x += pos.x_advance + spacing
-    k = (width or WIDTH) / (out.bounds[2] - out.bounds[0])
+    k = scale or (width or WIDTH) / (out.bounds[2] - out.bounds[0])
     out = affinity.scale(out, k, k, origin=(0, 0))
     out = affinity.translate(out, -out.bounds[0], -out.bounds[1] - FLAT)
     return smooth(out, rounding) if rounding else out
