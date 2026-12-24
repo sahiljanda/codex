@@ -106,7 +106,8 @@ def build():
         spin("Pulley", PULLEY, smooth=False); ext("", square(SP + 0.2), -1, 12, cut=["Pulley"]); save("pulley")
         # rods, modelled upright and laid flat for printing
         ext("Axle", square(AX, 0.9), 0, 90); save("axle")
-        ext("Spindle", square(SP, 0.5), 0, 62); ext("Point", square(SP, 0.5), 61.99, 9, taper="-10 deg"); ext("Stop", box(-4.5, -SP/2, 4.5, SP/2), 0, 4); save("spindle")
+        # spindle: drawn flat, so its point and stop lie fully on the bed
+        ext("Spindle", Polygon([(-4.5, 0), (4.5, 0), (4.5, 4), (SP/2, 4), (SP/2, 60), (0.5, 72), (-0.5, 72), (-SP/2, 60), (-SP/2, 4), (-4.5, 4)]), 0, SP); save("spindle")
 
 
 def finish():
@@ -121,7 +122,7 @@ def finish():
     X = lambda a: rot(np.radians(a), [1, 0, 0]); at = lambda n, *M: P[n].copy().apply_transform(np.linalg.multi_dot([*M, np.eye(4)]))
     A = {"frame": P["frame"], "wheel A": at("wheel_half", mov([0, -17, AXLE_Z]), X(-90)), "wheel B": at("wheel_half", mov([0, 17, AXLE_Z]), X(90)),
          "axle": at("axle", mov([0, -44.6, AXLE_Z]), X(-90)), "crank": at("crank", mov([0, 38.6, AXLE_Z]), X(-90)), "cap": at("cap", mov([0, -38.6, AXLE_Z]), X(90)),
-         "spindle": at("spindle", mov([FRONT_X, -28.5, SPIN_Z]), X(-90)), "pulley": at("pulley", mov([FRONT_X, -4, SPIN_Z]), X(-90))}
+         "spindle": at("spindle", mov([FRONT_X, -28.5, SPIN_Z - SP/2])), "pulley": at("pulley", mov([FRONT_X, -4, SPIN_Z]), X(-90))}
     k = list(A); worst = []
     for i, a in enumerate(k):
         for b in k[i+1:]:
@@ -132,7 +133,7 @@ def finish():
     # lay everything out on one plate
     lay = lambda n: at(n, X(-90))
     plate = [("Frame", P["frame"], -72, 0), ("Wheel half 1", P["wheel_half"], -60, 112), ("Wheel half 2", P["wheel_half"], 60, 112), ("Axle", lay("axle"), 88, -45),
-             ("Spindle", lay("spindle"), 104, -45), ("Crank", P["crank"], 122, -30), ("Cap", P["cap"], 124, 0), ("Pulley", P["pulley"], 124, 24)]
+             ("Spindle", P["spindle"], 104, -45), ("Crank", P["crank"], 122, -30), ("Cap", P["cap"], 124, 0), ("Pulley", P["pulley"], 124, 24)]
     from make_snow_letters import write_3mf
     import re, zipfile
     items = []
