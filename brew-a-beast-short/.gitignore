@@ -1,0 +1,6 @@
+audio/samples/
+audio/*.wav
+audio/vo/*.wav
+out/video.mp4
+node_modules/
+out/brew-a-beast-short_1080x1920.mp4
